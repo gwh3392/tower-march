@@ -132,6 +132,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulat
 .title{margin:0;font-size:clamp(46px,13vw,104px);line-height:.88;font-weight:900;letter-spacing:.02em;text-transform:uppercase;
   text-shadow:0 4px 0 var(--title-edge),0 9px 0 rgba(0,0,0,.35)}
 @media (max-height:440px){.title .kick{font-size:.34em!important}}
+.title.zh{letter-spacing:.08em;line-height:1.1}      /* the Chinese name: one line, no kicker */
 .title .kick{display:block;font-size:.42em;line-height:1.05;letter-spacing:.22em;color:#9dff8a;text-shadow:0 3px 0 #1f5a2a,0 6px 0 rgba(0,0,0,.35)}
 .big{margin:0;font-size:clamp(28px,7vw,52px);font-weight:900;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 3px 0 rgba(0,0,0,.4)}
 .sub{margin:6px 0 0;font-size:15px;font-weight:700;opacity:.9}
@@ -140,6 +141,29 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulat
   background:linear-gradient(var(--cta1),var(--cta2));color:var(--cta-ink)!important;box-shadow:0 6px 0 var(--cta-edge),0 12px 24px rgba(0,0,0,.4)}
 .cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--cta-edge)}
 .adbtn{border-color:#e0a21c!important}
+#btnGift.ready::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5a5a;margin-left:7px;vertical-align:middle;box-shadow:0 0 6px #ff5a5a}
+.dailyRow{display:flex;justify-content:center;gap:5px;margin:12px 0 2px;flex-wrap:wrap}
+.dpip{min-width:44px;padding:5px 4px;border-radius:10px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);font-weight:800;font-size:12px;line-height:1.3;color:#cfc6e6;text-align:center}
+.dpip b{display:block;font-size:14px;color:#c9a8ff}
+.dpip.done{opacity:.45}
+.dpip.done b::after{content:' ✓'}
+.qTitle{font-weight:900;margin-top:12px;color:#ffd27a}
+.qList{margin:6px auto 0;max-width:360px;text-align:left}
+.qrow{display:flex;align-items:center;gap:8px;padding:6px 10px;margin-top:5px;border-radius:10px;background:rgba(255,255,255,.07);font-size:14px}
+.qrow .qn{flex:1}
+.qrow .qp{opacity:.8;font-variant-numeric:tabular-nums}
+.qrow .qr{display:flex;align-items:center;gap:3px;color:#c9a8ff;font-weight:900}
+.qrow.done{opacity:.5}
+.qrow.done .qn::after{content:' ✓'}
+.qBonus{font-size:13px;opacity:.85;margin-top:6px}
+.questLine{margin:8px auto 0;max-width:380px;font-size:14px}
+.questLine:empty{display:none}
+.questLine div{margin-top:3px}
+.questLine .qh{font-weight:900;color:#ffd27a}
+.questLine .qt{color:#9fe8ff}
+@media (max-height:520px){#gift h2.big{font-size:30px;margin:0}#gift #giftDay,#gift #giftNote{display:none}#gift .dailyRow{margin-top:4px}#gift .tokLine{margin-top:4px}#gift .qTitle{margin-top:6px}#gift .qList{margin-top:2px}#gift .qrow{padding:3px 10px;margin-top:3px;font-size:13px}#gift .qBonus{margin-top:3px}#gift .cta{margin-top:6px;padding-top:8px;padding-bottom:8px}}
+#btnQuest.ready::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5a5a;margin-left:7px;vertical-align:middle;box-shadow:0 0 6px #ff5a5a}
+.dpip.now{border-color:#ffb44a;background:rgba(255,180,74,.16);color:#fff}
 .ghost{margin:14px 6px 0;padding:10px 22px;border-radius:14px;background:var(--ui-bg);border:1.5px solid var(--ui-line)!important;font-weight:800;font-size:15px}
 @media (max-height:680px){                     /* portal iframes (462-684 px tall): the start screen must fit without scrolling */
   .title{font-size:min(13vw,66px)}
@@ -402,12 +426,12 @@ html.touch .kb,html.touch .keys{display:none!important}
 
   <div id="start" class="overlay on">
     <div class="panel">
-      <h1 class="title"><span class="kick">Zombie</span>Tower<br>March</h1>
+      <h1 class="title" id="gameTitle" data-noi18n><span class="kick">Zombie</span>Tower<br>March</h1>
       <div class="best" id="bestLine"></div>
       <div class="best" id="saveWarn" style="display:none;color:#ffb37a">This browser cannot save progress. Open the link in Safari or Chrome, not in private mode.</div>
       <button class="cta" id="btnStart">Play</button>
       <div class="keys"><span><kbd>Click</kbd>Bomb</span><span><kbd>Space</kbd>Barrage</span><span><kbd>B</kbd>Build</span><span><kbd>R</kbd>Repair all</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>Weapon skills</span><span><kbd>P</kbd>Pause</span></div>
-      <button class="ghost langBtn" data-noi18n>中文</button>
+      <button class="ghost langBtn" data-noi18n>中文</button><button class="ghost adbtn" id="btnGift" style="display:none">Sidebar gift</button>
     </div>
   </div>
 
@@ -463,6 +487,19 @@ html.touch .kb,html.touch .keys{display:none!important}
     </div>
   </div>
 
+  <div id="gift" class="overlay">
+    <div class="panel">
+      <h2 class="big">Sidebar reward</h2>
+      <p class="sub">1. Tap "Go to sidebar" below.</p>
+      <p class="sub">2. In the sidebar, tap this game.</p>
+      <p class="sub">3. Come back and claim your reward.</p>
+      <div class="tokLine" id="giftTok"></div>
+      <p class="sub" id="giftNote">Once a day.</p>
+      <button class="cta" id="giftGo">Go to sidebar</button><br>
+      <button class="ghost" id="giftClose">Close</button>
+    </div>
+  </div>
+
   <div id="choice" class="overlay">
     <div class="panel">
       <h2 class="big" id="chTitle">Choose</h2>
@@ -496,6 +533,7 @@ html.touch .kb,html.touch .keys{display:none!important}
       </div>
       <div class="tokLine" id="oTok"></div>
       <p class="sub" id="oTip"></p>
+      <div class="questLine" id="oQuest"></div>
       <button class="ghost adbtn" id="btnRevive">▶ Watch ad: revive with a repaired tower</button><br>
       <button class="cta" id="btnAgain">Try again</button><br>
       <button class="ghost shopBtn" data-go="shop">Shop</button><button class="ghost" data-go="talents">Talents</button><button class="ghost" data-go="chapters">Chapters</button>
@@ -513,6 +551,7 @@ html.touch .kb,html.touch .keys{display:none!important}
         <div><b id="wParts">0</b><span>Coins earned</span></div>
       </div>
       <div class="unlocks" id="winUnlocks"></div>
+      <div class="questLine" id="wQuest"></div>
       <button class="cta" id="btnNext">Next chapter</button><br>
       <button class="ghost shopBtn" data-go="shop">Shop</button><button class="ghost" data-go="talents">Talents</button><button class="ghost" data-go="chapters">Chapters</button>
     </div>
@@ -833,6 +872,8 @@ const owns = it => it.cost === 0 || !!SAVE.shop.own[it.id];
 const isOn = it => it.tab === 'tower' ? SAVE.shop.tower === it.val : it.tab === 'veh' ? SAVE.shop.veh === it.val : !!SAVE.shop.wsk[it.type] === it.alt;
 function equip(it) { if (it.tab === 'tower') SAVE.shop.tower = it.val; else if (it.tab === 'veh') SAVE.shop.veh = it.val; else SAVE.shop.wsk[it.type] = it.alt ? 1 : 0; }
 const persist = () => store.set('towerMarch.save', SAVE);
+let questHook = null, questLine = null;        // web builds: daily missions count what the player does and sum it up on the result screens
+const qp = (k, n) => { if (questHook && !S.demo) questHook(k, n || 1); };
 const hasProgress = d => !!d && typeof d === 'object' && (d.cleared > 0 || Object.keys(d.stat || {}).length > 0 || Object.keys(d.tut || {}).length > 0);
 const lateSave = store.late('towerMarch.save'), lateRun = store.late('towerMarch.run');     // asked before anything is written
 if (hasProgress(SAVE)) persist();              // refresh every copy on each visit
@@ -1322,7 +1363,7 @@ function hurt(e, dmg, o) {
   if (e.hp <= 0) kill(e);
 }
 function kill(e) {
-  e.dead = true; S.kills++; if (S.mode === 'play') S.score += e.type === 'boss' ? 500 : Math.round(e.d.cost * 10); if (!S.demo) SAVE.stat.kills = (SAVE.stat.kills || 0) + 1;
+  e.dead = true; S.kills++; if (S.mode === 'play') S.score += e.type === 'boss' ? 500 : Math.round(e.d.cost * 10); if (!S.demo) { SAVE.stat.kills = (SAVE.stat.kills || 0) + 1; qp('kill'); if (e.type === 'boss') qp('boss'); }
   if (e.frozenT > 0) shatter(e);                 // killed in the ice: it shatters
   const cy = ey(e), big = e.type === 'boss', mid = e.type === 'brute';
   if (e.acc > 0) floatText(e.x, cy - e.r - 14, Math.round(e.acc), '#ffffff', 14);
@@ -1398,7 +1439,7 @@ function addFloor(type, instant) {
   T.floors.push({ type, lv: 1, hp, maxHp: hp, hurt: 0, spent: 0, cd: rand(0.2, 0.5), angle: 0, recoil: 0, flashT: 0, tg: null, acq: 0,
                   drop: instant ? 0 : -(view.gy + 80), vy: instant ? 0 : 300, on: !!instant, landed: !!instant });
   if (instant) T.nOn++;
-  else if (!SAVE.tut.build) { SAVE.tut.build = 1; persist(); }
+  else { if (!SAVE.tut.build) { SAVE.tut.build = 1; persist(); } qp('build'); }
 }
 function landFx(i, f) {
   const y = -(CFG.HULL_TOP + i * CFG.FLOOR_H), d = TURRETS[f.type];
@@ -1435,7 +1476,7 @@ function upgradeFloor(i) {
   const f = T.floors[i]; if (!f || S.mode !== 'play') return false;
   const cost = upCost(f.lv);
   if (f.lv >= CFG.TIER_MAX || S.coins < cost) { sfx('deny'); nudge(el.fp, 'deny'); return false; }
-  S.coins -= cost; f.spent += cost; promote(i); return true;
+  S.coins -= cost; f.spent += cost; promote(i); qp('up'); return true;
 }
 function repairFloor(i) {
   const f = T.floors[i]; if (!f || S.mode !== 'play') return false;
@@ -1487,6 +1528,7 @@ function upgradeAll() {
   const { plan } = upAllPlan();
   if (!plan.length) { sfx('deny'); nudge(el.upAll, 'deny'); return; }
   for (const i of plan) { const f = T.floors[i], c = upCost(f.lv); S.coins -= c; f.spent += c; promote(i); }
+  qp('up', plan.length);
 }
 function swapFloor(i, dir) {                 // trade places with the floor above or below (the bottom floor takes the bites)
   const j = i + dir, a = T.floors[i], b = T.floors[j];
@@ -1684,6 +1726,7 @@ function launchBomb(wx, wy) {
   if (b.charges <= 0) { sfx('deny'); nudge(el.pips, 'shake'); return; }
   b.charges--;
   if (!SAVE.tut.bomb && S.mode === 'play') { SAVE.tut.bomb = 1; persist(); }
+  if (S.mode === 'play') qp('bomb');
   const tx = Math.max(wx, T.x + CFG.BASE_W / 2 + 10), ty = Math.min(wy, -6);
   let o = mortarPos();
   const dist = Math.hypot(tx - o.x, ty - o.y), arc = 90 + dist * 0.16;
@@ -1706,6 +1749,7 @@ function castSkill() {                       // Barrage: a salvo that grows with
   if (S.mode !== 'play') return;
   if (S.skill < 1) { sfx('deny'); nudge(el.skillBox, 'shake'); return; }
   if (!SAVE.tut.skill) { SAVE.tut.skill = 1; persist(); }
+  qp('skill');
   S.skill = 0; S.slowT = Math.max(S.slowT, 0.45); S.flash = Math.max(S.flash, 0.3); S.shake = Math.max(S.shake, 0.5);
   T.cast = 1; T.aimHold = 2.4; T.heroAim = -1.3; sfx('skill');
   const n = skillRockets(), dmg = skillDmg();
@@ -1797,7 +1841,7 @@ function stageCleared() {                    // field repairs and a coin bonus a
     const n = Math.floor(S.coins / 110);
     if (n) { S.coins -= n * 110; S.bomb.dmg += 2.4 * n; floatText(T.x + 10, -(CFG.HULL_TOP + T.nOn * CFG.FLOOR_H) - 104, 'Bombs +' + n * 4 + '%', '#ff9a3d', 17, 1.6); }
   }
-  persist(); checkAch(); track('stage_clear', { chapter: c, stage: S.wave, mode: runMode() });
+  qp('stage'); persist(); checkAch(); track('stage_clear', { chapter: c, stage: S.wave, mode: runMode() });
   T.cheer = 1;
   floatText(T.x + 10, -(CFG.HULL_TOP + T.nOn * CFG.FLOOR_H) - 78, '+' + got + ' coins', '#ffd84a', 17, 1.5);
 }
@@ -1849,6 +1893,7 @@ function winRun() {                          // stage 6 cleared: bank the reward
   const ratio = T.hp / T.maxHp, stars = !S.lost && ratio >= 0.6 ? 3 : S.lost <= 1 && ratio >= 0.3 ? 2 : 1;     // 3 stars: no floor lost
   S.mode = 'winning'; S.winT = 0; S.slowT = 0.6; T.cheer = 1; sfx('win');
   S.win = { stars, unlocks: [] }; track('chapter_complete', { chapter: c, stars, mode: runMode() });
+  if (!S.gm) qp(S.daily ? 'daily' : 'chapter');
   clearRun();
   if (S.gm) {                                  // extra modes keep their own records and unlock nothing
     if (S.gm === 'blitz') {
@@ -5376,22 +5421,22 @@ function coachFrame() {                        // web: clear the layer and draw 
 window.TM_COACH = drawCoach;                   // for a host that draws the HUD itself (the Douyin build)
 function toast(text) { el.toast.textContent = text; nudge(el.toast, 'show'); }
 // ---- ads: rewarded video, only where the player asks for it. One thin layer over whichever network hosts the game. ----
-// window.TM_ADS is set by the portal builds ('crazygames' / 'poki'); the Android app finds AdMob by itself; '#adtest' shows a placeholder.
+// window.TM_ADS is set by the portal builds ('crazygames' / 'poki' / 'gd'); the Android app finds AdMob by itself; '#adtest' shows a placeholder.
 const ADMOB_REWARDED = 'ca-app-pub-3940256099942544/5224354917';       // Google's public TEST unit. Replace with your own before release.
 const Ads = (() => {
   const cap = window.Capacitor, admob = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins ? cap.Plugins.AdMob : null;
   const kind = window.TM_ADS || (admob ? 'admob' : /adtest/.test(location.hash + location.search) ? 'test' : '');
-  let ready = false, busy = false, started = false, loaded = false, loading = false, playing = false, done = null, got = false, runs = 0;
-  const cg = () => window.CrazyGames.SDK, pk = () => window.PokiSDK;
+  let ready = false, busy = false, started = false, loaded = false, loading = false, playing = false, done = null, got = false, runs = 0, rw = false;
+  const cg = () => window.CrazyGames.SDK, pk = () => window.PokiSDK, gd = () => window.gdsdk;
   const noAds = !!window.TM_NO_ADS;            // set by a portal build that must not show ads at all
-  const begin = () => { busy = started = true; AudioSys.hush(true); };
+  const begin = () => { busy = started = true; AudioSys.hush(true); if (kind === 'gd' && S.mode === 'play') togglePause(); };   // GameDistribution: an ad that arrives late must not run over the battle
   function end(ok) {                           // every way out of an ad lands here; the waiting callback runs once
     const cb = done; done = null; busy = false; AudioSys.hush(false); lastT = performance.now();
     if (cb) cb(ok);
   }
-  function wait() {                            // a network that never answers must not freeze the game
+  function wait(ms) {                          // a network that never answers must not freeze the game
     busy = true; started = false;
-    setTimeout(() => { if (busy && !started) end(false); }, 6000);
+    setTimeout(() => { if (busy && !started) end(false); }, ms || 6000);
   }
   function preload() {
     if (loading) return; loading = true; loaded = false;
@@ -5401,24 +5446,34 @@ const Ads = (() => {
     let n = 3; begin(); $('adSec').textContent = n; show($('adbox'));
     const iv = setInterval(() => { n--; $('adSec').textContent = n; if (n <= 0) { clearInterval(iv); hide($('adbox')); end(true); } }, 1000);
   }
+  // GameDistribution: a rewarded ad is fetched ahead of time, and the "watch ad" buttons only show while one is waiting.
+  function gdPreload() {
+    if (loading) return; loading = true; loaded = false;
+    try { gd().preloadAd('rewarded').then(() => { loading = false; loaded = true; }, () => { loading = false; setTimeout(gdPreload, 30000); }); } catch (_) { loading = false; }
+  }
+  const gdFin = () => { rw = false; if (busy) end(got); if (!loaded) gdPreload(); };
+  const gdDone = () => { if (rw) setTimeout(gdFin, 300); else gdFin(); };   // the SDK's "resume" and the ad's promise both land here; after a rewarded ad "watched to the end" is its own event, so wait a moment for it
+  const gdOk = () => kind !== 'gd' || loaded;
   const available = () => !!kind && ready && !busy && (kind !== 'admob' || loaded);
   function rewarded(cb) {
-    if (noAds || !available()) { cb(false); return; }
+    if (noAds || !available() || !gdOk()) { cb(false); return; }
     done = cb; got = false;
     try {
       if (kind === 'crazygames') { wait(); cg().ad.requestAd('rewarded', { adStarted: begin, adFinished: () => end(true), adError: () => end(false) }); }
       else if (kind === 'poki') { wait(); pk().rewardedBreak(begin).then(ok => end(!!ok), () => end(false)); }
+      else if (kind === 'gd') { wait(12000); loaded = false; rw = true; gd().showAd('rewarded').then(gdDone, gdDone); }
       else if (kind === 'admob') { begin(); admob.showRewardVideoAd().catch(() => { preload(); end(false); }); }
       else testAd();
     } catch (_) { end(false); }
   }
   function breakThen(fn) {                     // a natural pause between runs: the web portals may show an ad here
     if (busy) return;
-    if (!ready || noAds || (kind !== 'crazygames' && kind !== 'poki') || (kind === 'crazygames' && !runs++)) { fn(); return; }     // CrazyGames: never before the first run
+    if (!ready || noAds || (kind !== 'crazygames' && kind !== 'poki' && kind !== 'gd') || (kind === 'crazygames' && !runs++)) { fn(); return; }     // CrazyGames: never before the first run
     done = () => fn();
     try {
       wait();
       if (kind === 'crazygames') cg().ad.requestAd('midgame', { adStarted: begin, adFinished: () => end(), adError: () => end() });
+      else if (kind === 'gd') gd().showAd().then(gdDone, gdDone);          // the first one is the pre-roll; the SDK itself spaces out the rest
       else pk().commercialBreak(begin).then(() => end(), () => end());
     } catch (_) { end(); }
   }
@@ -5432,14 +5487,29 @@ const Ads = (() => {
   try {
     if (kind === 'crazygames') (window.TM_CG_INIT || cg().init()).then(() => { ready = true; }, () => {});   // the build's loader may have started init already
     else if (kind === 'poki') pk().init().then(() => { ready = true; pk().gameLoadingFinished(); }, () => {});
+    else if (kind === 'gd') {                  // the build's GD_OPTIONS.onEvent hands every SDK event to window.TM_GD
+      const up = () => { if (!ready) { ready = true; gdPreload(); } };
+      window.TM_GD = name => {
+        if (name === 'SDK_READY') up();
+        else if (name === 'SDK_GAME_PAUSE') begin();
+        else if (name === 'SDK_GAME_START') gdDone();
+        else if (name === 'SDK_REWARDED_WATCH_COMPLETE') got = true;
+      };
+      if (window.TM_GD_READY) up();
+    }
     else if (kind === 'admob') {
       admob.addListener('onRewardedVideoAdReward', () => { got = true; });
       admob.addListener('onRewardedVideoAdDismissed', () => { const g = got; preload(); end(g); });
       admob.addListener('onRewardedVideoAdFailedToShow', () => { preload(); end(false); });
-      admob.initialize({}).then(() => { ready = true; preload(); }, () => {});
+      const boot = () => admob.initialize({}).then(() => { ready = true; preload(); }, () => {});
+      // Where the law asks for it (EEA, UK, Switzerland) Google's consent form comes before any ad request. The form only exists
+      // once a privacy message is set up in the AdMob console; a failure here must not cost the rest of the world its ads.
+      Promise.resolve().then(() => admob.requestConsentInfo())
+        .then(i => (i && i.isConsentFormAvailable && i.status === 'REQUIRED' ? admob.showConsentForm() : i))
+        .then(i => { if (!i || i.canRequestAds !== false) boot(); }, boot);
     } else if (kind === 'test') ready = true;
   } catch (_) {}
-  return { kind, available: () => !noAds && available(), rewarded, breakThen, play };
+  return { kind, available: () => !noAds && available() && gdOk(), rewarded, breakThen, play };
 })();
 const NO_AD = 'No ad available right now';
 // ---- analytics: a no-op unless the page was built with a Google Analytics tag (see build-web.mjs) ----
@@ -5448,6 +5518,7 @@ const runMode = () => S.gm ? S.gm : S.daily ? 'daily' : S.chapter ? 'campaign' :
 // ---- screens: title, campaign map, heroes, results ----
 const SCREENS = ['start', 'chapters', 'heroes', 'talents', 'awards', 'shop', 'choice', 'pause', 'over', 'win'];
 let screen = 'start', live = [];             // live = preview canvases redrawn every frame while their screen is open
+let dailyOffer = null;                         // the web builds' daily reward sets this: it may open itself on the title or the map
 const STAR = '★', STAR0 = '☆';
 function go(name) {
   for (const sc of SCREENS) hide(el[sc]);
@@ -5458,6 +5529,7 @@ function go(name) {
   if (name === 'start') showBest(); else if (name === 'chapters') renderChapters(); else if (name === 'heroes') renderHeroes(); else if (name === 'talents') renderTalents(); else if (name === 'awards') renderAwards(); else if (name === 'shop') renderShop();
   show(el[name]);
   gunNote();
+  if (dailyOffer) dailyOffer();
 }
 function modeBest(g) {                        // the record line under a mode's name
   const m = SAVE.modes;
@@ -5675,6 +5747,7 @@ function showGameOver() {
   tokLine($('oTok'), earnTokens(false));
   el.oTip.textContent = S.gm ? (modeBest(S.gm) || MODES[S.gm].desc) : c ? 'Tip: tap a weapon on the tower to upgrade it, and keep the bottom floor repaired. It takes every bite.' : 'Best distance: ' + best.dist + ' m';
   $('btnRevive').style.display = S.reviveData && Ads.available() ? '' : 'none'; Ads.play(false);
+  if (questLine) questLine($('oQuest'));
   overAt = performance.now(); screen = 'over'; show(el.over);
 }
 function showWin() {
@@ -5698,6 +5771,7 @@ function showWin() {
     el.winUnlocks.appendChild(d);
   }
   $('btnNext').style.display = !S.daily && !S.gm && c < CHAPTERS.length ? '' : 'none';
+  if (questLine) questLine($('wQuest'));
   Ads.play(false);
   overAt = performance.now(); screen = 'win'; show(el.win);
 }
@@ -5747,7 +5821,9 @@ $('btnMusic').addEventListener('click', () => { AudioSys.toggleMusic(); sfx('cli
 musicLabel();
 $('btnStart').addEventListener('click', () => {
   AudioSys.unlock(); sfx('click');
-  if (!hasProgress(SAVE) && !savedRun()) startRun(1); else go('chapters');   // a first-time player goes straight into chapter 1
+  if (!hasProgress(SAVE) && !savedRun()) startRun(1);                        // a first-time player goes straight into chapter 1
+  else if (Ads.kind === 'gd') Ads.breakThen(() => go('chapters'));           // GameDistribution wants its pre-roll on the title's Play button
+  else go('chapters');
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (_) {}     // ask the browser not to evict the save
 });
 // the browser wiped the main save but the IndexedDB copy is still there: bring it back
@@ -5842,6 +5918,7 @@ function tick(rdt) {
    11. LANGUAGE  (English is the source text; Chinese is applied where text reaches the screen)
    ===================================================================== */
 let LANG = store.get('towerMarch.lang', null) || (/^zh/i.test(window.TM_LOCALE || navigator.language || '') ? 'zh' : 'en');   // TM_LOCALE: the portal's locale, when it gives one
+const ZH_TITLE = '末日远征';
 const ZH = {
   // weapons
   'Flamethrower': '火焰喷射器', 'Missile Pod': '导弹巢', 'Quake Hammer': '震荡锤', 'Laser': '激光炮', 'Railgun': '轨道炮',
@@ -5908,6 +5985,13 @@ const ZH = {
   'Magma Hound': '熔岩猎犬', 'Echo Lurker': '回声潜伏者', 'Abyss Leech': '深渊水蛭', 'Sand Wraith': '沙之怨灵', 'Night Rider': '暗夜骑手',
   'Bone Tyrant': '白骨暴君', 'Slag Giant': '熔渣巨人', 'Patient Zero': '零号病人', 'Doom Herald': '末日使者', 'Dr. Bunny Omega': '僵尸兔子博士·终极体',
   'Third campaign: chapters 21 to 30': '第三战役：第 21 至 30 章', 'Experiment Over': '实验终结', 'Clear all 30 chapters': '通关全部 30 章', 'Clear chapter 20': '通关第 20 章', 'New weapon unlocked': '解锁新武器', 'Got it': '知道了',
+  'Sidebar gift': '入口有奖', 'Sidebar reward': '首页侧边栏入口奖励', '1. Tap "Go to sidebar" below.': '1. 点击下方「去首页侧边栏」按钮', '2. In the sidebar, tap this game.': '2. 在侧边栏点击「' + ZH_TITLE + '」',
+  '3. Come back and claim your reward.': '3. 返回游戏，领取奖励', 'Go to sidebar': '去首页侧边栏', 'Claim reward': '立即领奖', 'Claimed today': '今日已领取', 'Once a day.': '每天可领一次', 'Come back tomorrow for more.': '明天再来领取', 'Close': '关闭',
+  'Daily missions': '每日任务', 'Defeat 300 enemies': '消灭 300 个敌人', 'Clear 5 stages': '通过 5 个关卡', 'Throw 25 bombs': '投掷 25 枚炸弹',
+  'Use Barrage 3 times': '使用 3 次弹幕', 'Upgrade weapons 8 times': '升级武器 8 次', 'Build 3 floors': '建造 3 层楼', 'Defeat a boss': '击败 1 个首领',
+  'Clear a chapter': '通关 1 个章节', 'Clear the daily challenge': '完成每日挑战', 'Mission complete': '任务完成', 'All missions done': '全部任务完成',
+  'New missions every day.': '每天都有新任务。', 'Daily reward ready: claim it on the map.': '今日奖励还没领：回到地图领取。',
+  'Daily reward': '每日奖励', 'Come back every day: the reward grows. Miss a day and it starts again.': '每天来领，奖励越来越多；中断一天就从第 1 天重新开始。',
   // hints and battle text
   'Tap anywhere to drop a bomb': '点击任意位置投掷炸弹', 'Tap a weapon on your tower to upgrade it': '点击塔上的武器进行升级',
   'Fill the bar, then fire Barrage': '充满进度条后释放弹幕', 'Crows attack your top floor': '乌鸦会攻击最顶层',
@@ -5946,6 +6030,10 @@ const ZHP = [                               // patterns for text with numbers or
   [/^Best score: (\d+)$/, m => '最高分：' + m[1]], [/^Best: (\d+) \/ (\d+) bosses$/, m => '最佳：' + m[1] + ' / ' + m[2] + ' 个首领'], [/^Best: wave (\d+)$/, m => '最佳：第 ' + m[1] + ' 波'],
   [/^(\d+)s$/, m => m[1] + ' 秒'], [/^(\d+) pts$/, m => m[1] + ' 分'], [/^Time's up! Score (\d+)$/, m => '时间到！得分 ' + m[1]], [/^New record! Score (\d+)$/, m => '新纪录！得分 ' + m[1]],
   [/^Bombs \+(\d+)%$/, m => '炸弹威力 +' + m[1] + '%'],
+  [/^Daily missions (\d+) \/ (\d+)$/, m => '每日任务 ' + m[1] + ' / ' + m[2]], [/^Missions (\d+) \/ (\d+)$/, m => '任务 ' + m[1] + ' / ' + m[2]],
+  [/^Finish all three: \+(\d+) tokens$/, m => '三个全部完成：再 +' + m[1] + ' 代币'], [/^All three done: \+(\d+) tokens$/, m => '三个全部完成：+' + m[1] + ' 代币'],
+  [/^Tomorrow: (\d+) tokens and 3 new missions\.$/, m => '明天再来：' + m[1] + ' 代币，还有 3 个新任务。'],
+  [/^Day (\d+) of (\d+)$/, m => '第 ' + m[1] + ' 天（共 ' + m[2] + ' 天）'], [/^Day (\d+)$/, m => '第 ' + m[1] + ' 天'], [/^Come back tomorrow for (\d+) tokens\.$/, m => '明天再来可领 ' + m[1] + ' 代币'],
   [/^▶ Watch ad: \+(\d+) coins$/, m => '▶ 看广告：+' + m[1] + ' 金币'],
   [/^Stage (\d+)-(\d+)$/, m => '第 ' + m[1] + '-' + m[2] + ' 关'], [/^Stage (\d+)-(\d+) cleared$/, m => '第 ' + m[1] + '-' + m[2] + ' 关通过'],
   [/^Wave (\d+)$/, m => '第 ' + m[1] + ' 波'], [/^Wave (\d+) cleared$/, m => '第 ' + m[1] + ' 波通过'], [/^wave (\d+)$/, m => '第 ' + m[1] + ' 波'],
@@ -6006,6 +6094,9 @@ function trTree(root) {
 function applyLang() {
   document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
   for (const b of document.querySelectorAll('.langBtn')) b.textContent = LANG === 'zh' ? 'English' : '中文';
+  const gt = $('gameTitle');                       // the game's Chinese name (the one registered on Douyin) is not a translation of the English one
+  if (gt._en === undefined) gt._en = gt.innerHTML;
+  gt.innerHTML = LANG === 'zh' ? ZH_TITLE : gt._en; gt.classList.toggle('zh', LANG === 'zh');
   trTree(el.ui);
 }
 new MutationObserver(list => {
@@ -6016,10 +6107,169 @@ applyLang();
 $('gnOk').addEventListener('click', () => { sfx('click'); hide($('gunNote')); gunNote(); });
 setTimeout(gunNote, 700);
 
+// The daily gift for coming back through the sidebar of Douyin's home page (Douyin requires the entry). The Douyin
+// build hands the platform side in as window.TM_SIDEBAR (douyin/src/sidebar.js); other builds have none and the button stays hidden.
+const GIFT_TOKENS = 30;
+// Web builds (no Douyin sidebar): a daily reward on a 7-day ladder, so a player has a reason to come back tomorrow.
+// Missing a day starts the ladder again. It reuses the gift panel and button; it opens by itself only once the player has played.
+const DAILY_LADDER = [20, 30, 40, 50, 60, 80, 150];
+(() => {
+  if (window.TM_SIDEBAR) return;
+  const btn = $('btnGift'), ov = $('gift'), goBtn = $('giftGo'), L = DAILY_LADDER.length, panel = ov.querySelector('.panel');
+  const keyOf = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  const today = () => keyOf(new Date()), yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return keyOf(d); };
+  const st = () => (SAVE.daily && typeof SAVE.daily === 'object' ? SAVE.daily : { last: '', day: 0 });
+  const claimed = () => st().last === today();
+  const dayNow = () => { const x = st(); if (x.last === today()) return clamp(x.day | 0, 1, L); return x.last === yesterday() ? (clamp(x.day | 0, 1, L) % L) + 1 : 1; };
+  // the panel was written for the sidebar: swap its text for the daily ladder
+  panel.querySelector('h2').textContent = 'Daily reward';
+  for (const p of [...panel.querySelectorAll('p.sub')]) if (p.id !== 'giftNote') p.remove();
+  const dayLine = document.createElement('p'); dayLine.className = 'sub'; dayLine.id = 'giftDay';
+  const row = document.createElement('div'); row.className = 'dailyRow';
+  const pips = DAILY_LADDER.map((n, i) => { const d = document.createElement('div'); d.className = 'dpip'; const a = document.createElement('span'); a.textContent = 'Day ' + (i + 1); const b = document.createElement('b'); b.textContent = '+' + n; d.append(a, b); row.appendChild(d); return d; });
+  panel.insertBefore(row, $('giftTok')); panel.insertBefore(dayLine, row);
+  let sync = () => {
+    const d = dayNow(), c = claimed();
+    pips.forEach((p, i) => { p.classList.toggle('done', i < d - 1 || (c && i === d - 1)); p.classList.toggle('now', i === d - 1); });
+    dayLine.textContent = 'Day ' + d + ' of ' + L;
+    tokLine($('giftTok'), DAILY_LADDER[d - 1]);
+    goBtn.textContent = c ? 'Claimed today' : 'Claim reward';
+    goBtn.classList.toggle('off', c);
+    $('giftNote').textContent = c ? 'Come back tomorrow for ' + DAILY_LADDER[d % L] + ' tokens.' : 'Come back every day: the reward grows. Miss a day and it starts again.';
+    btn.classList.toggle('ready', !c);
+  };
+  let back = null, offered = '';
+  const open = () => { sync(); back = screen === 'start' || screen === 'chapters' ? screen : null; if (back) hide(el[back]); show(ov); };
+  const close = () => { hide(ov); if (back && back === screen) show(el[screen]); back = null; };
+  btn.textContent = 'Daily reward'; btn.style.display = '';
+  btn.addEventListener('click', () => { sfx('click'); open(); });
+  $('giftClose').addEventListener('click', () => { sfx('click'); close(); });
+  goBtn.addEventListener('click', () => {
+    if (claimed()) { sfx('deny'); nudge(goBtn, 'deny'); return; }
+    const d = dayNow(), n = DAILY_LADDER[d - 1];
+    SAVE.daily = { last: today(), day: d }; SAVE.tokens = (SAVE.tokens || 0) + n; persist(); setStars(); sfx('levelup'); sync();
+    track('daily_reward', { day: d, tokens: n });
+  });
+  // offer it once a day on the title or the map, but never to someone who has not played yet, and never over another panel
+  dailyOffer = () => {
+    qSync();                                     // every screen change: keeps the map's Missions button current (and rolls over at midnight)
+    if (claimed() || offered === today() || ov.classList.contains('on') || $('gunNote').classList.contains('on')) return;
+    if (screen !== 'start' && screen !== 'chapters') return;
+    if (!hasProgress(SAVE) && !savedRun()) return;
+    offered = today(); open();
+  };
+  // Daily missions: three small goals a day (one easy, one middling, one big), picked by the date, paid out the moment they are done.
+  const QUESTS = {
+    kill:    { name: 'Defeat 300 enemies',        n: 300, r: 15 },
+    stage:   { name: 'Clear 5 stages',            n: 5,   r: 15 },
+    bomb:    { name: 'Throw 25 bombs',            n: 25,  r: 15 },
+    skill:   { name: 'Use Barrage 3 times',       n: 3,   r: 20 },
+    up:      { name: 'Upgrade weapons 8 times',   n: 8,   r: 20 },
+    build:   { name: 'Build 3 floors',            n: 3,   r: 20 },
+    boss:    { name: 'Defeat a boss',             n: 1,   r: 25 },
+    chapter: { name: 'Clear a chapter',           n: 1,   r: 25 },
+    daily:   { name: 'Clear the daily challenge', n: 1,   r: 30 },
+  };
+  const Q_BONUS = 30;
+  const qPick = key => {
+    let h = 11; for (let i = 0; i < key.length; i++) h = (h * 131 + key.charCodeAt(i)) >>> 0;
+    const big = SAVE.cleared >= 1 ? ['boss', 'chapter', 'daily'] : ['boss', 'chapter'];
+    return [['kill', 'stage', 'bomb'][h % 3], ['skill', 'up', 'build'][(h >>> 4) % 3], big[(h >>> 9) % big.length]];
+  };
+  const qState = () => {                         // today's missions, made fresh on a new day
+    const k = today(), q = SAVE.quest;
+    if (!q || typeof q !== 'object' || q.key !== k || !Array.isArray(q.ids) || !Array.isArray(q.p) || !Array.isArray(q.got)) SAVE.quest = { key: k, ids: qPick(k), p: [0, 0, 0], got: [0, 0, 0], bonus: 0 };
+    return SAVE.quest;
+  };
+  const qDone = q => q.got.filter(Boolean).length;
+  questHook = (kind, n) => {
+    const q = qState();
+    q.ids.forEach((id, i) => {
+      const d = QUESTS[id]; if (id !== kind || q.got[i] || !d) return;
+      q.p[i] = Math.min(d.n, (q.p[i] | 0) + n);
+      if (q.p[i] < d.n) return;
+      q.got[i] = 1; SAVE.tokens = (SAVE.tokens || 0) + d.r;
+      let msg = 'Mission complete · ' + d.name + ' · Tokens +' + d.r;
+      if (!q.bonus && qDone(q) === q.ids.length) { q.bonus = 1; SAVE.tokens += Q_BONUS; msg = 'All missions done · Tokens +' + (d.r + Q_BONUS); }
+      persist(); toast(msg); sfx('levelup'); qSync();
+      track('mission_done', { id, all: q.bonus ? 1 : 0 });
+    });
+  };
+  // the list in the daily panel
+  const qTitle = document.createElement('div'); qTitle.className = 'qTitle';
+  const qList = document.createElement('div'); qList.className = 'qList';
+  const qBonus = document.createElement('div'); qBonus.className = 'qBonus';
+  panel.insertBefore(qBonus, goBtn); panel.insertBefore(qList, qBonus); panel.insertBefore(qTitle, qList);
+  const tokSpan = n => { const r = document.createElement('span'); r.className = 'qr'; const ic = document.createElement('i'); ic.className = 'tokIco'; const t = document.createElement('span'); t.textContent = '+' + n; r.append(ic, t); return r; };
+  const qSync = () => {
+    const q = qState();
+    qTitle.textContent = 'Daily missions ' + qDone(q) + ' / ' + q.ids.length;
+    qList.textContent = '';
+    q.ids.forEach((id, i) => {
+      const d = QUESTS[id]; if (!d) return;
+      const row = document.createElement('div'); row.className = 'qrow' + (q.got[i] ? ' done' : '');
+      const a = document.createElement('span'); a.className = 'qn'; a.textContent = d.name;
+      const b = document.createElement('span'); b.className = 'qp'; b.textContent = (q.p[i] | 0) + ' / ' + d.n;
+      row.append(a, b, tokSpan(d.r)); qList.appendChild(row);
+    });
+    qBonus.textContent = q.bonus ? 'All three done: +' + Q_BONUS + ' tokens' : 'Finish all three: +' + Q_BONUS + ' tokens';
+    if (qBtn) { qBtn.textContent = 'Missions ' + qDone(q) + ' / ' + q.ids.length; qBtn.classList.toggle('ready', !claimed()); }
+  };
+  // a button on the campaign map opens the same panel
+  const qBtn = document.createElement('button'); qBtn.className = 'ghost'; qBtn.id = 'btnQuest';
+  el.chapters.querySelector('.shopBtn').parentNode.appendChild(qBtn);
+  qBtn.addEventListener('click', () => { sfx('click'); open(); });
+  // result screens: where today's missions stand, and what tomorrow brings
+  questLine = node => {
+    const q = qState(); node.textContent = '';
+    const line = (cls, ...parts) => { const d = document.createElement('div'); if (cls) d.className = cls; for (const p of parts) { const s = document.createElement('span'); s.textContent = p; d.appendChild(s); } node.appendChild(d); };
+    line('qh', 'Daily missions ' + qDone(q) + ' / ' + q.ids.length);
+    const i = q.ids.findIndex((id, j) => !q.got[j] && QUESTS[id]);
+    if (i >= 0) line('', QUESTS[q.ids[i]].name, '  ' + (q.p[i] | 0) + ' / ' + QUESTS[q.ids[i]].n);
+    if (!claimed()) line('qt', 'Daily reward ready: claim it on the map.');
+    else line('qt', 'Tomorrow: ' + DAILY_LADDER[dayNow() % L] + ' tokens and 3 new missions.');
+  };
+  const sync0 = sync;
+  sync = () => { sync0(); qSync(); };
+  sync();
+  setTimeout(() => { if (dailyOffer) dailyOffer(); }, 900);
+  $('gnOk').addEventListener('click', () => setTimeout(() => { if (dailyOffer) dailyOffer(); }, 50));
+})();
+(() => {
+  const sb = window.TM_SIDEBAR; if (!sb) return;
+  const btn = $('btnGift'), ov = $('gift'), goBtn = $('giftGo'), today = () => dailyInfo().key, claimed = () => SAVE.gift === today();
+  const sync = () => {
+    goBtn.textContent = claimed() ? 'Claimed today' : sb.from() ? 'Claim reward' : 'Go to sidebar';
+    goBtn.classList.toggle('off', claimed());
+    $('giftNote').textContent = claimed() ? 'Come back tomorrow for more.' : 'Once a day.';
+  };
+  const open = () => { sync(); hide(el.start); show(ov); };                 // it takes the title's place: the two would read through each other
+  const close = () => { hide(ov); if (screen === 'start') show(el.start); };
+  const offer = () => { if (screen === 'start' && btn.style.display !== 'none' && sb.from() && !claimed()) open(); };   // came in through the sidebar: the gift is waiting
+  tokLine($('giftTok'), GIFT_TOKENS);
+  sb.check(ok => { if (ok) { btn.style.display = ''; offer(); } });
+  sb.onShow(() => { if (ov.classList.contains('on')) sync(); else offer(); });
+  btn.addEventListener('click', () => { sfx('click'); open(); });
+  $('giftClose').addEventListener('click', () => { sfx('click'); close(); });
+  goBtn.addEventListener('click', () => {
+    if (claimed()) { sfx('deny'); nudge(goBtn, 'deny'); return; }
+    if (sb.from()) { SAVE.gift = today(); SAVE.tokens = (SAVE.tokens || 0) + GIFT_TOKENS; persist(); setStars(); sfx('levelup'); sync(); }
+    else { sfx('click'); close(); sb.go(); }
+  });
+})();
+
 // boot
 el.mute.classList.toggle('muted', AudioSys.muted);
 resize(); newRun(); startDemo(); showBest();
 requestAnimationFrame(t => { lastT = t; requestAnimationFrame(frame); });
+// Web builds: a first-time player skips the title and lands straight in stage 1-1, whose tips and coach marks teach the controls.
+// Not on Douyin (its own entry flow) nor GameDistribution (its pre-roll belongs to the Play button); a save that only IndexedDB still
+// holds is waited for, so a returning player is never mistaken for a new one.
+if (!window.TM_SIDEBAR && Ads.kind !== 'gd' && location.hash !== '#debug' && !hasProgress(SAVE) && !savedRun())
+  lateSave.then(d => {
+    if (hasProgress(d) || hasProgress(SAVE) || savedRun() || screen !== 'start' || S.mode !== 'menu' || !S.demo) return;
+    startRun(1); track('auto_start', {});
+  }, () => {});
 
 if (location.hash === '#debug') {            // test hook: lets a script drive the simulation
   window.TM = { sfx, castSpecial,renderShop, earnTokens, SHOP, TOWER_SKINS, drawRigPreview, update, tick, startRun, go, tryBuild, pickChoice, launchBomb, castSkill, persist, arsenalPower, upCost, repairCost, skillDmg,
