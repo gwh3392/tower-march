@@ -1784,6 +1784,19 @@ function updateRockets(dt) {
 /* =====================================================================
    6. WAVES, CHOICES, GAME FLOW
    ===================================================================== */
+// Chapter 1, stages 3 to 5: halfway through, an ambush. A small, tough pack bursts out of the ground right at the tower's front.
+// Walking in from the edge they would never arrive (the turrets see to that), so this is what gives a new player's tower its
+// first real bites, and the repair lesson a reason. The rest of each stage is unchanged. [pack size, HP factor of the pack]
+const CH1_PUSH = { 3: [5, 3], 4: [6, 3.3], 5: [7, 3.8] };
+function ambush(q) {                           // one of the pack bursts out of the ground at the tower's front
+  const x = T.x + CFG.BASE_W / 2 + 18 + q.amb * 22 + rand(-6, 6), e = spawnEnemy(q.type, x);
+  e.hp = e.maxHp = e.hp * (q.hp || 1);
+  for (let i = 0; i < 9; i++) P(DOT, x + rand(-16, 16), -rand(0, 8), rand(-90, 90), rand(-260, -120), rand(0.45, 0.8), rand(3, 5.5), i % 2 ? '#6b5a48' : '#8a7660', 700);
+  for (let i = 0; i < 3; i++) P(SMOKE, x + rand(-12, 12), -rand(4, 16), rand(-30, 30), rand(-60, -20), 0.7, rand(10, 16), '#7a6a5a');
+  S.shake = Math.max(S.shake, 0.25);
+  if (q.amb === 1) { banner('Ambush!', 'They burst out of the ground', false); sfx('alarm'); } else if (q.amb === 2) sfx('land');
+}
+const ch1Push = n => (S.chapter === 1 && !S.daily && !S.gm ? CH1_PUSH[Math.round(n)] : null);
 function buildWave(n) {
   const q = [], boss = isBossWave(n), D = diff(n);
   if (n === 1 && S.gm !== 'boss') {            // a gentle opener that always pays for floor 2
@@ -1792,6 +1805,7 @@ function buildWave(n) {
     for (let i = 0; i < cnt; i++) q.push({ type: S.chapter >= 3 && i % 4 === 3 ? 'runner' : 'walker', gap: (i % 3 === 2 ? 2.95 : 0.55) / D.bud });
     return q;
   }
+  const push = ch1Push(n);
   let budget = (CFG.BUD_A + n * CFG.BUD_B + n * n * CFG.BUD_C) * D.bud; if (boss) budget *= CFG.BOSS_BUD;
   const v = D.variety, pool = [{ type: 'walker', w: 5 }];   // later chapters field the nastier types from the start
   if (v >= 2 || S.mods.runW > 1) pool.push({ type: 'runner', w: 2.4 * S.mods.runW });
@@ -1809,6 +1823,10 @@ function buildWave(n) {
     e.gap = clamp(slot * dense / per, 0.1, 1.35) * rand(0.6, 1.4);
     if (surges > 1 && (i + 1) % per === 0) e.gap = slot * (1 - dense);
   });
+  if (push) {                                  // the ambush, in the middle of the stage
+    const amb = []; for (let i = 0; i < push[0]; i++) amb.push({ type: i % 2 ? 'runner' : 'walker', gap: 0.18, amb: i + 1, hp: push[1] });
+    amb[amb.length - 1].gap = 2.5; q.splice(Math.floor(q.length / 2), 0, ...amb);
+  }
   if (boss) q.splice(Math.min(3, q.length), 0, { type: 'boss', gap: 2.5 });
   return q;
 }
@@ -1853,7 +1871,8 @@ function updateWaves(dt) {
       if (!enemies.length) S.spawnT = Math.min(S.spawnT, 0.3);            // never leave the player waiting on an empty field
       S.spawnT -= dt;
       if (S.spawnT <= 0) {
-        const q = S.queue.shift(); spawnEnemy(q.type); S.spawnT = q.gap;
+        const q = S.queue.shift(); S.spawnT = q.gap;
+        if (q.amb) ambush(q); else spawnEnemy(q.type);
         if (q.type === 'boss') S.shake = Math.max(S.shake, 0.5);
         if (!S.queue.length) S.waveState = 'fight';
       }
@@ -5987,7 +6006,7 @@ const ZH = {
   'Third campaign: chapters 21 to 30': '第三战役：第 21 至 30 章', 'Experiment Over': '实验终结', 'Clear all 30 chapters': '通关全部 30 章', 'Clear chapter 20': '通关第 20 章', 'New weapon unlocked': '解锁新武器', 'Got it': '知道了',
   'Sidebar gift': '入口有奖', 'Sidebar reward': '首页侧边栏入口奖励', '1. Tap "Go to sidebar" below.': '1. 点击下方「去首页侧边栏」按钮', '2. In the sidebar, tap this game.': '2. 在侧边栏点击「' + ZH_TITLE + '」',
   '3. Come back and claim your reward.': '3. 返回游戏，领取奖励', 'Go to sidebar': '去首页侧边栏', 'Claim reward': '立即领奖', 'Claimed today': '今日已领取', 'Once a day.': '每天可领一次', 'Come back tomorrow for more.': '明天再来领取', 'Close': '关闭',
-  'Daily missions': '每日任务', 'Defeat 300 enemies': '消灭 300 个敌人', 'Clear 5 stages': '通过 5 个关卡', 'Throw 25 bombs': '投掷 25 枚炸弹',
+  'Ambush': '伏击', 'They burst out of the ground': '它们从地下钻出来了', 'Daily missions': '每日任务', 'Defeat 300 enemies': '消灭 300 个敌人', 'Clear 5 stages': '通过 5 个关卡', 'Throw 25 bombs': '投掷 25 枚炸弹',
   'Use Barrage 3 times': '使用 3 次弹幕', 'Upgrade weapons 8 times': '升级武器 8 次', 'Build 3 floors': '建造 3 层楼', 'Defeat a boss': '击败 1 个首领',
   'Clear a chapter': '通关 1 个章节', 'Clear the daily challenge': '完成每日挑战', 'Mission complete': '任务完成', 'All missions done': '全部任务完成',
   'New missions every day.': '每天都有新任务。', 'Daily reward ready: claim it on the map.': '今日奖励还没领：回到地图领取。',
