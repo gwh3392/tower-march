@@ -256,6 +256,37 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulat
 .chcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:98px;padding:10px 12px;
   border-radius:16px;background:var(--card);color:var(--card-ink);border:3px solid transparent;box-shadow:0 5px 0 rgba(0,0,0,.32);transition:transform .12s}
 .chcard:hover{transform:translateY(-3px)}
+/* the web map: the next fight on top, extra modes beside it, ten chapters a page, and everything else in a bar that never scrolls away */
+.hub .topbar{margin-bottom:8px}
+.hubTop{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:10px}
+.hubTop.solo{grid-template-columns:1fr}
+.hero{position:relative;overflow:hidden;min-height:158px;padding:0;border-radius:18px;border:3px solid var(--cta2)!important;background:#2a1c33;color:#fff;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.32);transition:transform .12s}
+.hero:hover{transform:translateY(-2px)}
+.hero canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.hero .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:12px 14px;background:linear-gradient(rgba(20,10,30,.12),rgba(20,10,30,.82))}
+.hero .k{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a}
+.hero .n{font-size:clamp(20px,3.4vw,27px);font-weight:900;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.hero .r{font-size:12.5px;font-weight:800;opacity:.95;padding-right:118px}
+.hero .go{position:absolute;right:14px;bottom:14px;padding:11px 22px;border-radius:14px;font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:linear-gradient(var(--cta1),var(--cta2));color:var(--cta-ink);box-shadow:0 4px 0 var(--cta-edge);animation:pulse 1.6s infinite}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes:empty{display:none}
+.modes .chcard.endless{grid-column:auto;min-height:46px;padding:6px 10px;gap:9px;border-width:2px}
+.modes .chcard.endless.day{grid-column:1/-1}
+.modes .num{font-size:20px;width:22px;text-align:center}
+.modes .tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.modes .chcard.endless .st{margin:0;font-size:10.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hubTabs{display:flex;justify-content:center;gap:6px;margin:0 0 9px}
+.hubTabs .on{background:linear-gradient(var(--cta1),var(--cta2));color:var(--cta-ink)}
+.hub .chgrid{padding-bottom:6px}
+.hubNav{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom));z-index:6;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px -14px -14px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#1d1228;border-top:1.5px solid var(--ui-line)}
+.hubNav .ghost{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:6px 2px;font-size:12px;line-height:1.1;min-height:50px}
+.hubNav svg{width:21px;height:21px;fill:none;stroke:#ffd27a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hubNav .tokIco,.hubNav .tokText{display:none}
+.hubNav .ghost.ready::after{content:''!important;position:absolute;top:5px;right:calc(50% - 20px);margin:0!important;width:10px;height:10px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 2px #1d1228}
+#over .ghost.ready::after,#win .ghost.ready::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5a5a;margin-left:7px;vertical-align:middle}
+.hub .chips{display:flex;gap:5px}
+@media (max-width:760px){.hubTabs .ghost{flex:1;padding:8px 2px;font-size:11.5px;white-space:nowrap}.hubTop{grid-template-columns:1fr}.hub .topbar .big{font-size:20px}.hub .chip{padding:0 8px;font-size:12px}}
+@media (max-height:520px){#over .big,#win .big{font-size:30px}#over .statgrid,#win .statgrid{margin-top:6px}#over .cta,#win .cta{margin-top:8px}#over .ghost,#win .ghost{margin-top:8px;padding:7px 16px}#over .questLine div{margin-top:1px}#over .questLine div:nth-child(2){display:none}.hero{min-height:132px}.hubNav .ghost{flex-direction:row;min-height:36px;gap:6px}.hubNav .ghost.ready::after{right:6px;top:4px}.hubNav{padding-top:5px;padding-bottom:5px}}
 .chcard .th{display:block;width:calc(100% + 10px);height:auto;border-radius:9px;margin:-3px -5px 3px}
 .chcard .num{font-size:26px;font-weight:900;line-height:1}
 .chcard:not(.endless) .num{position:absolute;top:13px;left:15px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 8px rgba(0,0,0,.45)}
@@ -295,7 +326,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulat
 .unlocks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .unl{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:14px;background:var(--ui-bg);border:1.5px solid var(--ui-line);font-weight:800;font-size:13px}
 .unl canvas{height:48px;width:auto}
-.tcard span.ds.rw{color:#ffc94a;font-weight:800;opacity:1}
+.tcard span.ds.rw{color:#a85f00;font-weight:800;opacity:1}
 #gunNote{z-index:30}
 #gunNote canvas{width:220px;height:132px;max-width:70vw}
 #gunNote h3{margin:4px 0 6px;font-size:22px}
@@ -316,12 +347,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulat
 /* ---------- hints, toasts, small panel buttons ---------- */
 #toast{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);padding:8px 16px;border-radius:99px;background:#ffd84a;
   color:#3a2a00;font-weight:900;font-size:13px;opacity:0;pointer-events:none;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+@media (max-height:520px){#toast{top:calc(46px + env(safe-area-inset-top))}#banner{top:88px!important}}
 #toast.show{animation:toast 3s both}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
 .minib{flex:1 1 0;min-width:0;padding:6px 2px;border-radius:10px;background:rgba(120,120,150,.22);color:var(--card-ink);font-weight:900;font-size:11.5px;white-space:nowrap}
 .minib.off{opacity:.35}
 .minib.arm{background:#ff6b57;color:#fff}
-.tcard.locked .nm,.tcard.locked .ds{opacity:.55}
+.tcard.locked .nm,.tcard.locked .ds{opacity:.78}
 /* ---------- weapon panel: tap a floor of the tower ---------- */
 #fp{position:absolute;left:0;top:0;display:none;width:250px;padding:9px 10px 10px;border-radius:16px;background:var(--card);color:var(--card-ink);
   border:2.5px solid var(--acc,#fff);box-shadow:0 8px 22px rgba(0,0,0,.45);pointer-events:auto;grid-template-columns:76px 1fr;gap:5px 8px;align-items:center}
@@ -946,6 +978,7 @@ const TALENTS = [
 const tal = id => clamp(Math.floor(SAVE.talents[id]) || 0, 0, TALENT_MAX);
 const starsSpent = () => TALENTS.reduce((a, t) => a + tal(t.id) * (tal(t.id) + 1) / 2, 0);
 const starsFree = () => totalStars() - starsSpent();
+const talReady = () => TALENTS.some(t => tal(t.id) < TALENT_MAX && starsFree() > tal(t.id));      // a talent could be learned right now
 // The weapons standing on the tower right now: bombs, thorns and the Barrage skill all follow them.
 const floorPowSum = () => { let p = 0; for (const f of T.floors) p += tierPow(f.lv); return p; };
 const arsenalPower = () => 0.5 + floorPowSum() / 4;
@@ -1227,7 +1260,7 @@ let choice = null, choiceAt = 0, overAt = 0;
 const queue = [];                           // scratch list for the melee queue
 
 function newRun(chapter, daily, gm) {
-  surges.length = 0; ultFx.length = 0; ult = null;
+  surges.length = 0; ultFx.length = 0; ult = null; crate = null;
   S = {
     mode: 'menu', time: 0, ts: 1, slowT: 0, hitstop: 0, shake: 0, flash: 0,
     chapter: chapter || 0, daily: daily || null, gm: gm || '', score: 0, timeLeft: 0, bossAt: 0, mods: { hp: 1, bud: 1, crowW: 1, runW: 1 },                    // 1..10 = campaign chapter, 0 = endless
@@ -1235,7 +1268,7 @@ function newRun(chapter, daily, gm) {
     coins: 25 * tal('funds'), kills: 0, dmgMul: 1 + 0.06 * tal('gun'), rateMul: 1, crit: 0, coinMul: 1, thorns: 0, speedMul: 1,     // talents shape the opening
     bomb: { max: 3, charges: 3, t: 0, cd: 5 * (1 - 0.1 * tal('loader')), rad: 95, dmg: 60 },
     skill: 0, earned: 0, lost: 0, sel: -1, hpBonus: 10 * tal('armor'), fixMul: 1 - 0.12 * tal('mech'), skillMul: 1 + 0.1 * tal('barrage'), win: null, winT: 0,       // sel = floor whose weapon panel is open
-    buildOffer: null, dieT: 0, dieN: 0, newRec: false, revived: 0, reviveData: null,
+    buildOffer: null, dieT: 0, dieN: 0, newRec: false, revived: 0, retried: 0, reviveData: null,
   };
   T = { x: 0, vx: 0, hp: 0, maxHp: 1, peak: 0, floors: [], nOn: 0, blocked: false,     // hp / maxHp are totals over the floors
         squash: 1, sqV: 0, roofOff: 0, roofV: 0, blown: false,
@@ -1340,7 +1373,7 @@ function spawnEnemy(type, x) {
   if (type === 'boss') { S.boss = e; e.depth = 2; e.stopOff = 6; const bi = S.gm === 'boss' ? clamp(S.wave, 1, CHAPTERS.length) : S.chapter, ch = CHAPTERS[bi - 1]; e.name = ch ? ch.boss : 'Boss'; e.skinC = ch ? ch.bossC : null;
     e.moves = bi ? BOSS_MOVES[(bi - 1) % BOSS_MOVES.length] : ['summon', 'rock', 'charge'].slice(0, 1 + Math.min(2, Math.floor(S.wave / 10))); e.mi = 0;
     if (bi && bi % 10 === 0) { // Dr. Bunny: far more health, a fourth move, and it speeds up when hurt. Prime (the last chapter) is worse still.
-      e.bunny = true; e.prime = bi > 10; e.omega = bi > 20; e.hp = e.maxHp = e.hp * (e.omega ? 3 : e.prime ? 2.2 : 1.6); e.dmg *= e.omega ? 1.45 : e.prime ? 1.3 : 1.15; e.moves = ['potion', 'summon', 'rock', 'charge', 'potion', 'charge']; e.sumT = 3.5;
+      e.bunny = true; e.prime = bi > 10; e.omega = bi > 20; e.hp = e.maxHp = e.hp * (e.omega ? 3 : e.prime ? 2.2 : 1.15); e.dmg *= e.omega ? 1.45 : e.prime ? 1.3 : 1.15; e.moves = ['potion', 'summon', 'rock', 'charge', 'potion', 'charge']; e.sumT = 3.5;
     } }
   enemies.push(e); return e;
 }
@@ -1785,19 +1818,47 @@ function updateRockets(dt) {
 /* =====================================================================
    6. WAVES, CHOICES, GAME FLOW
    ===================================================================== */
-// Chapter 1, stages 3 to 5: halfway through, an ambush. A small, tough pack bursts out of the ground right at the tower's front.
-// Walking in from the edge they would never arrive (the turrets see to that), so this is what gives a new player's tower its
-// first real bites, and the repair lesson a reason. The rest of each stage is unchanged. [pack size, HP factor of the pack]
-const CH1_PUSH = { 3: [5, 3], 4: [6, 3.3], 5: [7, 3.8] };
+// Every chapter has its own event: halfway through some of its stages a special pack turns up, announced by a banner that also
+// says how to beat it. Chapter 1 has ambushes on stages 3 to 5: they come out of the ground right at the tower's front (walking
+// in from the edge they would never arrive, the turrets see to that), so a new player's tower takes its first real bites and
+// the repair lesson has a reason.
+const EVENTS = {
+  ambush:   { name: 'Ambush!',       tip: 'They burst out of the ground',             types: ['walker', 'runner'], n: 6, gap: 0.18 },
+  stampede: { name: 'Stampede!',     tip: 'Drop a bomb into the pack',                types: ['runner'],  n: 12, gap: 0.11 },
+  crows:    { name: 'Crow swarm!',   tip: 'They go for your top floor',               types: ['crow'],    n: 8,  gap: 0.16 },
+  acid:     { name: 'Acid line!',    tip: 'They spit from afar: bomb them',           types: ['spitter'], n: 5,  gap: 0.3 },
+  bombers:  { name: 'Bomber run!',   tip: 'Shoot them early and they blow up the horde', types: ['bomber', 'walker'], n: 9, gap: 0.2 },
+  brutes:   { name: 'Heavyweights!', tip: 'Save your Barrage for them',               types: ['brute'],   n: 3,  gap: 0.6 },
+  shields:  { name: 'Shield wall!',  tip: 'Bullets bounce off: use bombs',            types: ['shield'],  n: 6,  gap: 0.22 },
+};
+const CH_EVENTS = [['ambush'], ['stampede'], ['crows', 'stampede'], ['acid', 'ambush'], ['bombers'], ['brutes', 'crows'], ['stampede', 'acid'], ['shields', 'bombers'], ['brutes', 'shields'], ['ambush', 'bombers', 'brutes']];
+const CH1_PUSH = { 3: [5, 3], 4: [6, 3.3], 5: [7, 3.8] };        // chapter 1's ambushes: [pack size, HP factor of the pack]
+function eventPack(n) {                        // the special pack of stage n, or null
+  const c = S.chapter; if (!c || S.daily || S.gm || isBossWave(n)) return null;
+  let id, size, hp = 1;
+  if (c === 1) { if (!CH1_PUSH[n]) return null; id = 'ambush'; [size, hp] = CH1_PUSH[n]; }
+  else {
+    if (n < 3 || n % 2 === 0) return null;     // stages 3, 5 (and 7 in the long chapters)
+    const list = CH_EVENTS[(c - 1) % 10]; id = list[((n - 3) / 2) % list.length];
+    size = EVENTS[id].n + (id === 'brutes' ? 0 : Math.min(4, Math.floor(c / 4))); hp = id === 'ambush' ? 2.2 : c < 8 ? 1.9 : 1;
+  }
+  const d = EVENTS[id], pack = [];
+  for (let i = 0; i < size; i++) pack.push({ type: d.types[i % d.types.length], gap: d.gap, hp, amb: id === 'ambush' ? i + 1 : 0, ev: i ? '' : id });
+  pack[pack.length - 1].gap = 2.5;
+  return pack;
+}
+function spawnQueued(q) {                      // the next one in line comes on; the first of a special pack is announced
+  if (q.ev) { banner(EVENTS[q.ev].name, EVENTS[q.ev].tip, false); sfx('alarm'); track('stage_event', { id: q.ev, chapter: S.chapter, stage: S.wave }); }
+  if (q.amb) ambush(q); else { const e = spawnEnemy(q.type); if (q.hp) e.hp = e.maxHp = e.hp * q.hp; }
+}
 function ambush(q) {                           // one of the pack bursts out of the ground at the tower's front
   const x = T.x + CFG.BASE_W / 2 + 18 + q.amb * 22 + rand(-6, 6), e = spawnEnemy(q.type, x);
   e.hp = e.maxHp = e.hp * (q.hp || 1);
   for (let i = 0; i < 9; i++) P(DOT, x + rand(-16, 16), -rand(0, 8), rand(-90, 90), rand(-260, -120), rand(0.45, 0.8), rand(3, 5.5), i % 2 ? '#6b5a48' : '#8a7660', 700);
   for (let i = 0; i < 3; i++) P(SMOKE, x + rand(-12, 12), -rand(4, 16), rand(-30, 30), rand(-60, -20), 0.7, rand(10, 16), '#7a6a5a');
   S.shake = Math.max(S.shake, 0.25);
-  if (q.amb === 1) { banner('Ambush!', 'They burst out of the ground', false); sfx('alarm'); } else if (q.amb === 2) sfx('land');
+  if (q.amb === 2) sfx('land');
 }
-const ch1Push = n => (S.chapter === 1 && !S.daily && !S.gm ? CH1_PUSH[Math.round(n)] : null);
 function buildWave(n) {
   const q = [], boss = isBossWave(n), D = diff(n);
   if (n === 1 && S.gm !== 'boss') {            // a gentle opener that always pays for floor 2
@@ -1806,8 +1867,9 @@ function buildWave(n) {
     for (let i = 0; i < cnt; i++) q.push({ type: S.chapter >= 3 && i % 4 === 3 ? 'runner' : 'walker', gap: (i % 3 === 2 ? 2.95 : 0.55) / D.bud });
     return q;
   }
-  const push = ch1Push(n);
+  const pack = eventPack(n);
   let budget = (CFG.BUD_A + n * CFG.BUD_B + n * n * CFG.BUD_C) * D.bud; if (boss) budget *= CFG.BOSS_BUD;
+  if (pack && S.chapter >= 8) budget -= pack.reduce((a, q) => a + ENEMIES[q.type].cost, 0) * 0.8;      // late chapters are hard enough: there the pack takes the place of others
   const v = D.variety, pool = [{ type: 'walker', w: 5 }];   // later chapters field the nastier types from the start
   if (v >= 2 || S.mods.runW > 1) pool.push({ type: 'runner', w: 2.4 * S.mods.runW });
   if (v >= 3 || S.mods.crowW > 1) pool.push({ type: 'crow', w: 1.5 * S.mods.crowW });
@@ -1824,16 +1886,14 @@ function buildWave(n) {
     e.gap = clamp(slot * dense / per, 0.1, 1.35) * rand(0.6, 1.4);
     if (surges > 1 && (i + 1) % per === 0) e.gap = slot * (1 - dense);
   });
-  if (push) {                                  // the ambush, in the middle of the stage
-    const amb = []; for (let i = 0; i < push[0]; i++) amb.push({ type: i % 2 ? 'runner' : 'walker', gap: 0.18, amb: i + 1, hp: push[1] });
-    amb[amb.length - 1].gap = 2.5; q.splice(Math.floor(q.length / 2), 0, ...amb);
-  }
+  if (pack) q.splice(Math.floor(q.length / 2), 0, ...pack);
   if (boss) q.splice(Math.min(3, q.length), 0, { type: 'boss', gap: 2.5 });
   return q;
 }
 const BOSS_WARN = 2.2;                          // a boss stage opens with this many seconds of warning before its zombies come on
 function startWave() {
   S.wave++; S.queue = buildWave(S.wave); S.waveState = 'intro'; S.waveT = 1.6;
+  S.crateT = S.wave > 1 && !S.gm ? rand(5, 11) : 0;
   applyTheme();
   const boss = isBossWave(S.wave), c = S.chapter, ch = CHAPTERS[c - 1];
   if (S.gm === 'blitz') {                      // no waves: one long fight against the clock
@@ -1873,7 +1933,7 @@ function updateWaves(dt) {
       S.spawnT -= dt;
       if (S.spawnT <= 0) {
         const q = S.queue.shift(); S.spawnT = q.gap;
-        if (q.amb) ambush(q); else spawnEnemy(q.type);
+        spawnQueued(q);
         if (q.type === 'boss') S.shake = Math.max(S.shake, 0.5);
         if (!S.queue.length) S.waveState = 'fight';
       }
@@ -2006,7 +2066,7 @@ function saveRun() {
   if (S.gm) { clearRun(); return; }             // extra modes are short: no checkpoint, no revive
   store.set('towerMarch.run', { c: S.chapter, w: S.wave, x: T.x, peak: T.peak, daily: S.daily, mods: S.mods,
     s: { coins: S.coins, kills: S.kills, earned: S.earned, lost: S.lost, dmgMul: S.dmgMul, rateMul: S.rateMul, crit: S.crit, coinMul: S.coinMul,
-         thorns: S.thorns, speedMul: S.speedMul, hpBonus: S.hpBonus, skill: S.skill, revived: S.revived },
+         thorns: S.thorns, speedMul: S.speedMul, hpBonus: S.hpBonus, skill: S.skill, revived: S.revived, retried: S.retried },
     b: { max: S.bomb.max, cd: S.bomb.cd, rad: S.bomb.rad, dmg: S.bomb.dmg },
     fl: T.floors.map(f => [f.type, f.lv, Math.max(1, f.hp), f.maxHp, f.spent || 0]) });
 }
@@ -2029,7 +2089,7 @@ function resumeRun(d0) {
 }
 function die() {
   if (S.mode !== 'play') return;
-  S.reviveData = S.revived ? null : store.get('towerMarch.run', null);        // the stage's checkpoint, kept for one ad revive
+  S.reviveData = S.revived && S.retried ? null : store.get('towerMarch.run', null);        // the stage's checkpoint: kept for one free retry, then for one ad revive
   T.hp = 0; S.sel = -1; clearRun(); buzz(200); S.mode = 'dying'; S.dieT = 0; S.dieN = 0; S.shake = 0.8;
   sfx('death'); track('run_fail', { chapter: S.chapter, stage: S.wave, mode: runMode() });
   if (S.gm === 'blitz' && S.score > (SAVE.modes.blitz || 0)) { SAVE.modes.blitz = S.score; S.newRec = true; persist(); }
@@ -2082,7 +2142,7 @@ function update(dt) {
   updateBombs(dt);
   updateRockets(dt);
   updateSpits(dt);
-  updateCoins(dt);
+  updateCoins(dt); if (S.mode === 'play') updateCrate(dt);
   updateParts(dt);
   for (const t of texts) { t.life -= dt; t.y += t.vy * dt; t.vy *= 1 - Math.min(1, 2.5 * dt); if (t.life <= 0) t.dead = true; }
   for (const f of fx) { f.life -= dt; if (f.life <= 0) f.dead = true; }
@@ -2197,7 +2257,7 @@ function updateEnemies(dt) {
       if (e.type === 'boss' && alive && !e.dead) {
         e.sumT -= dt;
         if (e.sumT <= 0) {
-          e.sumT = e.bunny ? (e.hp < e.maxHp * 0.4 ? 3.2 : 4.6) * (e.omega ? 0.72 : e.prime ? 0.85 : 1) : S.chapter >= 8 ? 5.5 : 7; sfx('boss'); S.shake = Math.max(S.shake, 0.45); e.lunge = 1;
+          e.sumT = e.bunny ? (e.hp < e.maxHp * 0.4 ? 3.2 : 4.6) * (e.prime ? 1 : 1.25) * (e.omega ? 0.72 : e.prime ? 0.85 : 1) : S.chapter >= 8 ? 5.5 : 7; sfx('boss'); S.shake = Math.max(S.shake, 0.45); e.lunge = 1;
           const mv = e.moves[e.mi++ % e.moves.length];
           P(RING, e.x, -e.h * 0.7, 0, 0, 0.5, 160, '#ff6767');
           if (mv === 'potion') {                                         // three flasks, three floors
@@ -2668,6 +2728,64 @@ function updateBombs(dt) {
   }
 }
 
+// ---- supply crates: once a stage one floats down by parachute; a tap (or a bomb) opens it. Coins, repairs or ammunition. ----
+let crate = null;                              // { x, y, kind, t: seconds on the ground, sway }
+const CRATE_COL = { coins: '#ffc94a', repair: '#6fe39a', ammo: '#ff9a3d' };
+function updateCrate(dt) {
+  if (S.crateT > 0 && (S.waveState === 'spawn' || S.waveState === 'fight')) {
+    S.crateT -= dt;
+    if (S.crateT <= 0) {
+      const hurt = T.hp < T.maxHp * 0.7;
+      crate = { x: cam.x + view.w * rand(0.5, 0.82), y: -(view.gy + 40), kind: hurt ? 'repair' : Math.random() < 0.6 ? 'coins' : 'ammo', t: 0, sway: rand(TAU) };
+      sfx('ready');
+    }
+  }
+  if (!crate) return;
+  if (crate.y < 0) crate.y = Math.min(0, crate.y + 105 * dt); else crate.t += dt;
+  crate.sway += dt * 2;
+  if (crate.t > 4 || crate.x < cam.x - 60) crate = null;
+}
+const crateAt = (x, y, r) => crate && Math.abs(x - crate.x) < 34 + r && y > crate.y - 104 - r && y < crate.y + 16 + r;
+function openCrate() {
+  const c = crate; if (!c) return; crate = null;
+  const col = CRATE_COL[c.kind], cy = c.y - 20;
+  P(RING, c.x, cy, 0, 0, 0.45, 90, col); sparks(c.x, cy, 18, col, 1);
+  for (let i = 0; i < 8; i++) P(DEBRIS, c.x, cy, rand(-190, 190), rand(-320, -120), rand(0.6, 1), rand(4, 8), i % 2 ? '#a8743f' : '#7a5230', 900);
+  if (c.kind === 'coins') { const v = Math.round((18 + 9 * S.wave) * diff(S.wave).coin); dropCoins(c.x, cy, v); floatText(c.x, cy - 40, '+' + Math.round(v * S.coinMul) + ' coins', col, 20, 1.3); sfx('coin'); }
+  else if (c.kind === 'repair') { heal(0.35, 0); floatText(c.x, cy - 40, 'REPAIRS!', col, 20, 1.3); sfx('heal'); }
+  else { S.bomb.charges = S.bomb.max; S.bomb.t = 0; S.skill = Math.min(1, S.skill + 0.5); floatText(c.x, cy - 40, 'FULL AMMO!', col, 20, 1.3); sfx('recharge'); }
+  sfx('pick'); track('crate_open', { kind: c.kind, chapter: S.chapter, stage: S.wave });
+}
+function drawCrate() {
+  const c = crate; if (!c || (c.t > 3 && Math.sin(c.t * 26) < -0.2)) return;       // blinks before it is gone
+  const col = CRATE_COL[c.kind], air = c.y < 0, a = air ? Math.sin(c.sway) * 0.1 : 0;
+  ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(a);
+  const gl = ctx.createRadialGradient(0, -18, 4, 0, -18, 60); gl.addColorStop(0, col); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.globalAlpha = 0.3 + 0.12 * Math.sin(c.sway * 3); ctx.fillStyle = gl; ctx.fillRect(-60, -78, 120, 120); ctx.globalAlpha = 1;
+  if (air) {
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (const x of [-38, -14, 14, 38]) { ctx.moveTo(x, -76); ctx.lineTo(clamp(x, -14, 14), -36); } ctx.stroke();
+    for (let i = 0; i < 4; i++) {              // the canopy, in four panels
+      const x0 = -44 + i * 22; ctx.fillStyle = i % 2 ? '#fff6e6' : '#e8503f';
+      ctx.beginPath(); ctx.moveTo(x0, -74); ctx.quadraticCurveTo(x0 * 0.72, -108, 0, -112); ctx.quadraticCurveTo((x0 + 22) * 0.72, -108, x0 + 22, -74); ctx.quadraticCurveTo(x0 + 11, -81, x0, -74); ctx.fill();
+    }
+  }
+  ctx.fillStyle = '#6b4526'; rr(ctx, -20, -38, 40, 38, 5); ctx.fill();
+  ctx.fillStyle = '#b9824a'; rr(ctx, -17, -35, 34, 32, 3); ctx.fill();
+  ctx.fillStyle = '#8f6034'; ctx.fillRect(-17, -25, 34, 2.5); ctx.fillRect(-17, -14, 34, 2.5);
+  ctx.fillStyle = '#fff6e6'; ctx.beginPath(); ctx.arc(0, -19, 11, 0, TAU); ctx.fill();
+  ctx.fillStyle = col;
+  if (c.kind === 'repair') { ctx.fillStyle = '#2fae62'; ctx.fillRect(-2.5, -26, 5, 14); ctx.fillRect(-7, -21.5, 14, 5); }
+  else if (c.kind === 'coins') { ctx.beginPath(); ctx.arc(0, -19, 7, 0, TAU); ctx.fill(); ctx.strokeStyle = '#a86400'; ctx.lineWidth = 1.5; ctx.stroke(); }
+  else { ctx.fillStyle = '#4d4860'; ctx.beginPath(); ctx.arc(-1, -17.5, 6, 0, TAU); ctx.fill(); ctx.strokeStyle = '#e8503f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(3, -22); ctx.lineTo(7, -26); ctx.stroke(); }
+  ctx.rotate(-a);
+  if (S.mode === 'play') {                     // the call to action bobs beside it
+    const y = (air ? -128 : -58) + Math.sin(c.sway * 3) * 4;
+    ctx.font = '900 17px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(20,10,25,.85)'; const str = loc('Tap!'); ctx.strokeText(str, 0, y); ctx.fillStyle = '#fff'; ctx.fillText(str, 0, y);
+  }
+  ctx.restore();
+}
 function updateCoins(dt) {
   const collect = S.mode === 'play';
   const tx = T.x, ty = -(40 + T.nOn * 25);
@@ -2742,7 +2860,7 @@ function render() {
   drawTower();
   enemies.sort((a, b) => a.depth - b.depth);
   for (const e of enemies) drawEnemy(e);
-  drawCoins(); drawSurges(); drawUlt(); drawShots(); drawBombs(); drawRockets(); drawSpits(); drawFx(); drawParts(); drawTexts(); drawReticle();
+  drawCoins(); drawCrate(); drawSurges(); drawUlt(); drawShots(); drawBombs(); drawRockets(); drawSpits(); drawFx(); drawParts(); drawTexts(); drawReticle();
   // --- screen overlays ---
   ctx.setTransform(k, 0, 0, k, 0, 0);
   if (S.chapter > BIOMES.length && S.mode !== 'menu') { ctx.fillStyle = 'rgba(' + CHAPTERS[S.chapter - 1].tint + ',.14)'; ctx.fillRect(0, 0, view.w, CFG.VIEW_H); }     // the second campaign's own light
@@ -5301,7 +5419,7 @@ function drawCardIcon(cv, card) {
   else ICONS[card.icon](g, card.color);
 }
 function openChoice(title, sub, cards, cancel, ad) {
-  choice = { cards, cancel, ad }; choiceAt = performance.now(); S.mode = 'choice';
+  choice = { cards, cancel, ad }; choiceAt = performance.now(); S.mode = 'choice'; el.banner.classList.remove('show');
   el.chTitle.textContent = title; el.chSub.textContent = sub;
   el.cards.textContent = '';
   cards.forEach((c, i) => {
@@ -5487,7 +5605,16 @@ function coachFrame() {                        // web: clear the layer and draw 
   if (on !== coachOn) { coachOn = on; coachCv.classList.toggle('on', on); }
 }
 window.TM_COACH = drawCoach;                   // for a host that draws the HUD itself (the Douyin build)
-function toast(text) { el.toast.textContent = text; nudge(el.toast, 'show'); }
+const toastQ = []; let toastAt = -1e9, toastTimer = 0;
+function toast(text) {                         // one after the other: an award no longer wipes out a finished mission
+  const now = performance.now(), wait = toastAt + 1900 - now;
+  if (wait > 0 && el.toast.textContent && toastQ.length < 4) {
+    if (toastQ[toastQ.length - 1] !== text) toastQ.push(text);
+    if (!toastTimer) toastTimer = setTimeout(() => { toastTimer = 0; const t = toastQ.shift(); if (t !== undefined) { toastAt = -1e9; toast(t); if (toastQ.length && !toastTimer) toast(toastQ.shift()); } }, wait);
+    return;
+  }
+  toastAt = now; el.toast.textContent = text; nudge(el.toast, 'show');
+}
 // ---- ads: rewarded video, only where the player asks for it. One thin layer over whichever network hosts the game. ----
 // window.TM_ADS is set by the portal builds ('crazygames' / 'poki' / 'gd'); the Android app finds AdMob by itself; '#adtest' shows a placeholder.
 const ADMOB_REWARDED = 'ca-app-pub-3940256099942544/5224354917';       // Google's public TEST unit. Replace with your own before release.
@@ -5614,7 +5741,9 @@ function enterPlay() {
   el.ui.classList.remove('inmenu');
   startWave(); sfx('pick'); Ads.play(true);
 }
-function setStars() { for (const n of document.querySelectorAll('.starsText')) n.textContent = totalStars() + ' / ' + CHAPTERS.length * 3; for (const n of document.querySelectorAll('.tokText')) n.textContent = SAVE.tokens; }
+function setStars() {
+  if (!window.TM_SIDEBAR) for (const b of document.querySelectorAll('#over [data-go="talents"],#win [data-go="talents"]')) b.classList.toggle('ready', talReady());
+  for (const n of document.querySelectorAll('.starsText')) n.textContent = totalStars() + ' / ' + CHAPTERS.length * 3; for (const n of document.querySelectorAll('.tokText')) n.textContent = SAVE.tokens; }
 function showBest() {
   el.bestLine.textContent = SAVE.cleared ? 'Chapters cleared: ' + SAVE.cleared + ' / ' + CHAPTERS.length + ' · Stars: ' + totalStars() + ' / ' + CHAPTERS.length * 3 : 'Chapter 1 awaits.';
 }
@@ -5647,9 +5776,61 @@ function drawThumb(cv, c, locked) {           // a chapter's place in miniature:
     g.fillStyle = 'rgba(10,6,16,.75)'; g.beginPath(); g.arc(cx, cy + 1, 4.5, 0, TAU); g.fill(); g.fillRect(cx - 1.75, cy + 1, 3.5, 9);
   }
 }
+// ---- the web map is a hub: the next fight, the extra modes, ten chapters a page, and a bar with everything else (Douyin keeps its list) ----
+let hub = null, hubPage = -1;
+const chReward = c => {                        // what clearing chapter c for the first time gives, beyond tokens
+  const gun = TURRET_IDS.find(t => !GUN_ACH[t] && GUN_REQ[t] === c);
+  return gun ? 'Weapon: ' + TURRETS[gun].name : SKINS[c] ? 'Hero skin: ' + SKINS[c].name : c % 10 === 0 && c < 30 ? 'Ten new chapters' : '';
+};
+const NAV_ICON = {
+  shop: '<path d="M4 9h16l-1.2 11H5.2zM8.5 9V7a3.5 3.5 0 0 1 7 0v2"/>', talents: '<path d="M12 3v18M5 10l7-7 7 7M5 17l7-7 7 7"/>',
+  heroes: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/>', awards: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.5 5M17 6h3c0 3-1 5-3.5 5M12 14v4M8 21h8"/>',
+  quest: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 12l2 2 4-4"/>' };
+const navIcon = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICON[k] + '</svg>';
+function buildHub() {
+  const panel = el.chapters.querySelector('.panel'), mk = (cls, before) => { const d = document.createElement('div'); d.className = cls; panel.insertBefore(d, before); return d; };
+  panel.classList.add('hub');
+  hub = { top: mk('hubTop', el.chGrid), tabs: mk('hubTabs', el.chGrid), nav: panel.lastElementChild };
+  hub.nav.className = 'hubNav';
+  for (const b of hub.nav.querySelectorAll('[data-go]')) b.insertAdjacentHTML('afterbegin', navIcon(b.dataset.go));
+  const chip = panel.querySelector('.topbar .chip'), box = document.createElement('span'); box.className = 'chips';
+  chip.replaceWith(box); const tok = document.createElement('span'); tok.className = 'chip'; tok.innerHTML = '<i class="tokIco"></i><span class="tokText">0</span>'; box.append(tok, chip);
+  hub.hero = document.createElement('button'); hub.hero.className = 'hero';
+  hub.hero.innerHTML = '<canvas width="640" height="260"></canvas><span class="in"><span class="k"></span><span class="n"></span><span class="r"></span></span><span class="go">Play</span>';
+  hub.modes = document.createElement('div'); hub.modes.className = 'modes'; hub.top.append(hub.hero, hub.modes);
+  hub.hero.addEventListener('click', () => { if (hub.play) hub.play(); });
+  for (let i = 0; i < 3; i++) {
+    const b = document.createElement('button'); b.className = 'ghost sm'; b.textContent = 'Chapters ' + (i * 10 + 1) + '-' + (i * 10 + 10);
+    b.addEventListener('click', () => { hubPage = i; sfx('click'); renderChapters(); }); hub.tabs.appendChild(b);
+  }
+}
+function syncHub(sv) {                         // the big card, the page buttons and the red dots
+  let c = Math.min(CHAPTERS.length, SAVE.cleared + 1), kick = 'Next chapter', name, note = '', go = () => startRun(c);
+  if (sv) { kick = 'Unfinished run'; c = sv.c || 1; go = () => resumeRun(); name = sv.daily ? 'Daily ' + sv.w + ' / ' + stagesOf(sv.c) : sv.c ? 'Stage ' + sv.c + '-' + sv.w : 'Endless wave ' + sv.w; note = 'Picks up at the start of the stage.'; }
+  else if (SAVE.cleared >= CHAPTERS.length) {  // all done: back to the chapter with the fewest stars
+    for (let k = 1; k <= CHAPTERS.length; k++) if ((SAVE.stars[k] || 0) < (SAVE.stars[c] || 0)) c = k;
+    kick = 'Play for more stars';
+  } else { const r = chReward(c); note = r ? 'Reward: ' + r : 'Reward: ' + (35 + Math.floor(c / 5) * 3) + ' tokens'; }
+  const q = s => hub.hero.querySelector(s);
+  q('.k').textContent = kick; q('.n').textContent = name || c + '. ' + CHAPTERS[c - 1].name; q('.r').textContent = note;
+  drawThumb(q('canvas'), c, false); hub.play = go;
+  [...hub.tabs.children].forEach((b, i) => b.classList.toggle('on', i === hubPage));
+  hub.top.classList.toggle('solo', !hub.modes.children.length);
+  const dot = (k, on) => hub.nav.querySelector('[data-go="' + k + '"]').classList.toggle('ready', !!on);
+  dot('talents', talReady());
+  dot('shop', SHOP.some(it => !owns(it) && it.cost <= SAVE.tokens && it.cost > (SAVE.shopSeen || 0)));
+}
 function renderChapters() {
+  const web = !window.TM_SIDEBAR; if (web && !hub) buildHub();
+  if (web && hubPage < 0) hubPage = Math.min(2, Math.floor(Math.min(SAVE.cleared, CHAPTERS.length - 1) / 10));
+  const extra = web ? hub.modes : el.chGrid; if (web) hub.modes.textContent = '';
+  const addMode = (card, day) => {             // on the web the extra modes sit in their own small grid, once there is one to play
+    if (web) { if (SAVE.cleared < 1) return; card.classList.toggle('day', !!day); const tx = document.createElement('span'); tx.className = 'tx'; card.insertBefore(tx, card.children[1]); while (card.children[2]) tx.appendChild(card.children[2]); }
+    extra.appendChild(card);
+  };
   setStars(); el.chGrid.textContent = '';
   CHAPTERS.forEach((ch, i) => {
+    if (web && Math.floor(i / 10) !== hubPage) return;
     const c = i + 1, open = c <= SAVE.cleared + 1, done = c <= SAVE.cleared, bs = SAVE.best[c] || 0, st = SAVE.stars[c] || 0;
     const b = document.createElement('button');
     b.className = 'chcard' + (open ? '' : ' locked') + (open && !done ? ' next' : '');
@@ -5668,7 +5849,7 @@ function renderChapters() {
   b.innerHTML = '<span class="num">∞</span><span class="cn">Endless March</span><span class="st"></span>';
   b.children[2].textContent = !open ? 'Clear chapter 1' : best.dist > 0 ? 'Best ' + best.dist + ' m · wave ' + (best.wave || 1) : 'How far can your tower roll?';
   b.addEventListener('click', () => { if (open) startRun(0); else { sfx('deny'); nudge(b, 'deny'); } });
-  el.chGrid.appendChild(b);
+  if (!web) addMode(b);
   // daily challenge: today's two mutators, one bonus star for the first clear of the day
   const di = dailyInfo(), done = SAVE.dailyDone === di.key, dc = document.createElement('button');
   dc.className = 'chcard endless' + (open ? '' : ' locked');
@@ -5676,7 +5857,7 @@ function renderChapters() {
   dc.children[1].textContent = 'Daily Challenge: ' + di.mods.map(i => MUTATORS[i].name).join(' + ');
   dc.children[2].textContent = !open ? 'Clear chapter 1' : done ? 'Done today. Play again for fun' : di.mods.map(i => MUTATORS[i].desc).join(', ') + ' · reward ★';
   dc.addEventListener('click', () => { if (open) startRun(clamp(SAVE.cleared, 1, CHAPTERS.length), di); else { sfx('deny'); nudge(dc, 'deny'); } });
-  el.chGrid.appendChild(dc);
+  addMode(dc, true); if (web) addMode(b);
   for (const g of Object.keys(MODES)) {        // extra modes
     const m = MODES[g], ok = SAVE.cleared >= m.req, rec = modeBest(g), mc = document.createElement('button');
     mc.className = 'chcard endless' + (ok ? '' : ' locked');
@@ -5684,9 +5865,10 @@ function renderChapters() {
     mc.children[0].textContent = m.icon; mc.children[1].textContent = m.name;
     mc.children[2].textContent = !ok ? 'Clear chapter ' + m.req : rec ? m.desc + ' · ' + rec : m.desc;
     mc.addEventListener('click', () => { if (ok) startRun(0, null, g); else { sfx('deny'); nudge(mc, 'deny'); } });
-    el.chGrid.appendChild(mc);
+    addMode(mc);
   }
   const sv = savedRun();                       // an unfinished run can be picked up at the start of its stage
+  if (web) { syncHub(sv); return; }
   if (sv) {
     const rc = document.createElement('button'); rc.className = 'chcard endless next';
     rc.innerHTML = '<span class="num">▶</span><span class="cn"></span><span class="st">Continue</span>';
@@ -5748,6 +5930,7 @@ function renderTalents() {
 }
 let shopTab = 'tower', shopPend = '';
 function renderShop() {
+  SAVE.shopSeen = SAVE.tokens;
   setStars(); const grid = $('sGrid'); grid.textContent = ''; live = [];
   for (const b of $('shopTabs').children) b.classList.toggle('on', b.dataset.tab === shopTab);
   for (const it of SHOP) {
@@ -5807,6 +5990,7 @@ function tokLine(node, n) {
   node.textContent = ''; if (!n) return;
   const ic = document.createElement('i'); ic.className = 'tokIco'; const t = document.createElement('span'); t.textContent = 'Tokens +' + n; node.append(ic, t);
 }
+const freeRetry = () => !!(S.reviveData && !S.retried && !S.gm && S.reviveData.w > 1);
 function showGameOver() {
   const c = S.chapter;
   el.oDist.textContent = Math.floor(T.x / CFG.PX_PER_M) + ' m'; el.oKills.textContent = S.kills;
@@ -5814,8 +5998,15 @@ function showGameOver() {
   el.oBest.textContent = Math.floor(S.earned); el.newRec.style.display = S.newRec ? '' : 'none';
   tokLine($('oTok'), earnTokens(false));
   el.oTip.textContent = S.gm ? (modeBest(S.gm) || MODES[S.gm].desc) : c ? 'Tip: tap a weapon on the tower to upgrade it, and keep the bottom floor repaired. It takes every bite.' : 'Best distance: ' + best.dist + ' m';
-  $('btnRevive').style.display = S.reviveData && Ads.available() ? '' : 'none'; Ads.play(false);
-  if (questLine) questLine($('oQuest'));
+  // The first loss of a run may be taken back for free from the start of its stage; after that it takes an ad (where there are ads).
+  const free = freeRetry(), rv = $('btnRevive'), ag = $('btnAgain');
+  rv.style.display = free || (S.reviveData && !S.revived && Ads.available()) ? '' : 'none'; Ads.play(false);
+  rv.textContent = free ? 'Free retry: this stage' : '▶ Watch ad: revive with a repaired tower';
+  ag.textContent = free ? 'Restart from stage 1' : 'Try again';
+  if (!window.TM_SIDEBAR) { rv.className = free ? 'cta' : 'ghost adbtn'; ag.className = free ? 'ghost' : 'cta'; }
+  if (c && !S.gm && talReady()) el.oTip.textContent = 'You have ' + starsFree() + ' stars to spend: talents make every run stronger.';
+  else if (free) el.oTip.textContent = 'One free retry: the tower comes back repaired, with extra coins.';
+  if (questLine) questLine($('oQuest')); setStars();
   overAt = performance.now(); screen = 'over'; show(el.over);
 }
 function showWin() {
@@ -5839,7 +6030,7 @@ function showWin() {
     el.winUnlocks.appendChild(d);
   }
   $('btnNext').style.display = !S.daily && !S.gm && c < CHAPTERS.length ? '' : 'none';
-  if (questLine) questLine($('wQuest'));
+  if (questLine) questLine($('wQuest')); setStars();
   Ads.play(false);
   overAt = performance.now(); screen = 'win'; show(el.win);
 }
@@ -5858,6 +6049,7 @@ canvas.addEventListener('pointerdown', e => {
   if (S.mode !== 'play') return;
   e.preventDefault();
   const p = toWorld(e.clientX, e.clientY), fl = floorAt(p.x, p.y);
+  if (crateAt(p.x, p.y, 10)) { openCrate(); return; }
   if (fl >= 0 && S.gm !== 'bomb') { selectFloor(fl === S.sel ? -1 : fl); return; }        // tapping the tower opens that weapon's panel
   if (S.sel >= 0) selectFloor(-1);
   launchBomb(p.x, p.y);
@@ -5906,6 +6098,11 @@ if (!store.ok) $('saveWarn').style.display = '';
 else if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) { $('saveWarn').textContent = 'Progress may be lost inside WeChat. Tap ··· at the top right and open in your browser.'; $('saveWarn').style.display = ''; }
 $('btnRevive').addEventListener('click', () => {
   const d = S.reviveData; if (performance.now() - overAt < 350 || !d || !d.s || !Array.isArray(d.fl)) return;
+  if (freeRetry()) {
+    for (const f of d.fl) f[2] = f[3];
+    d.s.retried = 1; d.s.coins += Math.round((40 + 25 * d.w) * diff(d.w).coin);
+    const w = d.w, c = d.c; resumeRun(d); track('free_retry', { chapter: c, stage: w }); return;
+  }
   Ads.rewarded(ok => {
     if (!ok) { toast(NO_AD); return; }
     for (const f of d.fl) f[2] = f[3];                                 // every floor back to full health
@@ -6055,7 +6252,13 @@ const ZH = {
   'Third campaign: chapters 21 to 30': '第三战役：第 21 至 30 章', 'Experiment Over': '实验终结', 'Clear all 30 chapters': '通关全部 30 章', 'Clear chapter 20': '通关第 20 章', 'New weapon unlocked': '解锁新武器', 'Got it': '知道了',
   'Sidebar gift': '入口有奖', 'Sidebar reward': '首页侧边栏入口奖励', '1. Tap "Go to sidebar" below.': '1. 点击下方「去首页侧边栏」按钮', '2. In the sidebar, tap this game.': '2. 在侧边栏点击「' + ZH_TITLE + '」',
   '3. Come back and claim your reward.': '3. 返回游戏，领取奖励', 'Go to sidebar': '去首页侧边栏', 'Claim reward': '立即领奖', 'Claimed today': '今日已领取', 'Once a day.': '每天可领一次', 'Come back tomorrow for more.': '明天再来领取', 'Close': '关闭',
-  'Ambush': '伏击', 'They burst out of the ground': '它们从地下钻出来了', 'Daily missions': '每日任务', 'Defeat 300 enemies': '消灭 300 个敌人', 'Clear 5 stages': '通过 5 个关卡', 'Throw 25 bombs': '投掷 25 枚炸弹',
+  'Ambush': '伏击', 'They burst out of the ground': '它们从地下钻出来了', 'Stampede': '狂奔群', 'Drop a bomb into the pack': '往堆里扔一颗炸弹',
+  'Crow swarm': '乌鸦群', 'They go for your top floor': '它们专啄最顶层', 'Acid line': '酸液队', 'They spit from afar: bomb them': '它们在远处吐酸：用炸弹炸',
+  'Bomber run': '自爆队', 'Shoot them early and they blow up the horde': '早点打爆，能炸翻一片僵尸', 'Heavyweights': '重量级', 'Save your Barrage for them': '把弹幕留给它们',
+  'Shield wall': '盾墙', 'Bullets bounce off: use bombs': '子弹打不动：用炸弹', 'Tap': '点击', 'REPAIRS': '修理', 'FULL AMMO': '弹药全满',
+  'Free retry: this stage': '免费重打这一关', 'Restart from stage 1': '从第 1 关重来', 'One free retry: the tower comes back repaired, with extra coins.': '可以免费重打一次：高塔修好，还多给金币。',
+  'Next chapter': '下一章', 'Unfinished run': '未完成的对局', 'Play for more stars': '再打一次，拿更多星星', 'Picks up at the start of the stage.': '从这一关开头继续。', 'Ten new chapters': '十个新章节',
+  'Daily missions': '每日任务', 'Defeat 300 enemies': '消灭 300 个敌人', 'Clear 5 stages': '通过 5 个关卡', 'Throw 25 bombs': '投掷 25 枚炸弹',
   'Use Barrage 3 times': '使用 3 次弹幕', 'Upgrade weapons 8 times': '升级武器 8 次', 'Build 3 floors': '建造 3 层楼', 'Defeat a boss': '击败 1 个首领',
   'Clear a chapter': '通关 1 个章节', 'Clear the daily challenge': '完成每日挑战', 'Mission complete': '任务完成', 'All missions done': '全部任务完成',
   'New missions every day.': '每天都有新任务。', 'Daily reward ready: claim it on the map.': '今日奖励还没领：回到地图领取。',
@@ -6098,6 +6301,8 @@ const ZHP = [                               // patterns for text with numbers or
   [/^Best score: (\d+)$/, m => '最高分：' + m[1]], [/^Best: (\d+) \/ (\d+) bosses$/, m => '最佳：' + m[1] + ' / ' + m[2] + ' 个首领'], [/^Best: wave (\d+)$/, m => '最佳：第 ' + m[1] + ' 波'],
   [/^(\d+)s$/, m => m[1] + ' 秒'], [/^(\d+) pts$/, m => m[1] + ' 分'], [/^Time's up! Score (\d+)$/, m => '时间到！得分 ' + m[1]], [/^New record! Score (\d+)$/, m => '新纪录！得分 ' + m[1]],
   [/^Bombs \+(\d+)%$/, m => '炸弹威力 +' + m[1] + '%'],
+  [/^Chapters (\d+)-(\d+)$/, m => '第 ' + m[1] + '-' + m[2] + ' 章'], [/^(\d+)\. (.+)$/, m => m[1] + '. ' + sub(m, 2)],
+  [/^You have (\d+) stars to spend: talents make every run stronger\.$/, m => '你有 ' + m[1] + ' 颗星星没用：学天赋，每一局都会更强。'],
   [/^Daily missions (\d+) \/ (\d+)$/, m => '每日任务 ' + m[1] + ' / ' + m[2]], [/^Missions (\d+) \/ (\d+)$/, m => '任务 ' + m[1] + ' / ' + m[2]],
   [/^Finish all three: \+(\d+) tokens$/, m => '三个全部完成：再 +' + m[1] + ' 代币'], [/^All three done: \+(\d+) tokens$/, m => '三个全部完成：+' + m[1] + ' 代币'],
   [/^Tomorrow: (\d+) tokens and 3 new missions\.$/, m => '明天再来：' + m[1] + ' 代币，还有 3 个新任务。'],
@@ -6281,10 +6486,11 @@ const DAILY_LADDER = [20, 30, 40, 50, 60, 80, 150];
       row.append(a, b, tokSpan(d.r)); qList.appendChild(row);
     });
     qBonus.textContent = q.bonus ? 'All three done: +' + Q_BONUS + ' tokens' : 'Finish all three: +' + Q_BONUS + ' tokens';
-    if (qBtn) { qBtn.textContent = 'Missions ' + qDone(q) + ' / ' + q.ids.length; qBtn.classList.toggle('ready', !claimed()); }
+    if (qBtn) { qLbl.textContent = 'Missions ' + qDone(q) + ' / ' + q.ids.length; qBtn.classList.toggle('ready', !claimed()); }
   };
   // a button on the campaign map opens the same panel
   const qBtn = document.createElement('button'); qBtn.className = 'ghost'; qBtn.id = 'btnQuest';
+  qBtn.innerHTML = navIcon('quest'); const qLbl = document.createElement('span'); qBtn.appendChild(qLbl);
   el.chapters.querySelector('.shopBtn').parentNode.appendChild(qBtn);
   qBtn.addEventListener('click', () => { sfx('click'); open(); });
   // result screens: where today's missions stand, and what tomorrow brings
@@ -6341,7 +6547,7 @@ if (!window.TM_SIDEBAR && Ads.kind !== 'gd' && location.hash !== '#debug' && !ha
 
 if (location.hash === '#debug') {            // test hook: lets a script drive the simulation
   window.TM = { sfx, castSpecial,renderShop, earnTokens, SHOP, TOWER_SKINS, drawRigPreview, update, tick, startRun, go, tryBuild, pickChoice, launchBomb, castSkill, persist, arsenalPower, upCost, repairCost, skillDmg,
-    upgradeFloor, repairFloor, selectFloor, floorAt, starsFree, Ads, die, tr, applyLang, setLang(l) { LANG = l; applyLang(); }, swapFloor, sellFloor, resumeRun, savedRun, saveRun, repairAll, fixAllPlan, spits, perf, ach, dailyInfo, spawnEnemy, toWorld, syncHud, destroyFloor, resize,
+    upgradeFloor, repairFloor, selectFloor, floorAt, starsFree, Ads, die, tr, applyLang, setLang(l) { LANG = l; applyLang(); }, swapFloor, sellFloor, resumeRun, savedRun, saveRun, repairAll, fixAllPlan, spits, perf, EVENTS, eventPack, buildWave, openCrate, freeRetry, talReady, toastQ, get crate() { return crate; }, set crate(v) { crate = v; }, ach, dailyInfo, spawnEnemy, toWorld, syncHud, destroyFloor, resize,
     get S() { return S; }, get T() { return T; }, get choice() { return choice; }, get screen() { return screen; }, view, cam,
     enemies, coins, rockets, buildCost, bombDmg, drawHero, drawTurret, CFG, ENEMIES, TURRETS, SAVE, CHAPTERS, SKINS };
 }
